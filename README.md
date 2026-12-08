@@ -2,6 +2,8 @@
 
 Lean 4 / Mathlib formalization of the model constants of the argument law of a pinned quartic L-value: the finite, local and Euler-product part of the random model `Θ = -arctan(1/2) + Σ_{q odd} s_q`, where `z_q = χ(q)` is uniform on `μ₄` and each prime moves either the modulus or the phase of `L(1, χ̄)`. No L-function and no limit over the family of primes appears.
 
+Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean* (to be posted on Zenodo, 2026; the DOI will be added at release).
+
 `mu4 k = i^k`. `R q z = (1 - z̄/q)/(1 - z/q)` is the squared phase `w/w̄` of the Euler factor `w = (1 - z/q)⁻¹`. `avg4 F` is the mean over `μ₄`. `modelSum w x = Σ_q z_q w_q`. `phaseMean r m` is the model mean of `∏_q R_{r_q}(z_q)^m` over independent uniform `z_q ∈ μ₄`. `ang q = arctan(1/q)`, `Pi m = ∏_{q odd} cos²(m arctan(1/q))`, `lockConst = Π₁ · i (3 - 4i)/5`. `Lambda4 t = Σ_{q odd} log cosh²(t/(2q))` and `Lambda2 t = Σ_{q odd} log cosh(t/q)`.
 
 ## Statements
@@ -18,11 +20,11 @@ The local factor:
 
 The model:
 
-- `axis_real_one`, `axis_real_neg_one`, `axis_imag`: the axis lemma. At `z = ±1` the Euler factor is the real number `(1 ∓ 1/q)⁻¹`; at `z = εi` it is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`.
+- `axis_real_one`, `axis_real_neg_one`, `axis_imag`: the axis lemma (stated for every real `q`; for `q > 1` these are the Euler factors). At `z = ±1` the Euler factor is the real number `(1 ∓ 1/q)⁻¹`; at `z = εi` it is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`.
 - `rotation`: the rotation principle. For any weights, the law of `Σ_q z_q w_q` over independent uniform `z_q ∈ μ₄` is invariant under multiplication by `i`.
 - `rotation_re_im`, `rotation_symm`: its real and imaginary parts have the same law, and that law is symmetric.
 - `phaseMean_eq`: the model mean of `∏_q R_q(z_q)^m` is `∏_q cos²(m arctan(1/q))`.
-- `mgf_local`: `E_{z ∈ μ₄} e^{t Re z/q} = cosh²(t/(2q))`.
+- `mgf_local`: `E_{z ∈ μ₄} e^{t Re z/q} = cosh²(t/(2q))` (stated for every real `q`; at `q = 0` both sides are `1`).
 - `Lambda4_eq`: `Λ₄(t) = 2Λ₂(t/2)`.
 
 The constants:
@@ -53,7 +55,13 @@ Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
 lake exe cache get
 lake build
 bash scripts/verify-comparator.sh
-python3 check/statements.py
+python3 numerics/lockedphase_check.py
 ```
 
-The comparator replays `Solution` against `Challenge` in the Lean, nanoda and con-ron kernels. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
+`LockedPhase/Challenge.lean` imports only Mathlib and states the 28 theorems with verbatim copies of the definitions of `LockedPhase/Defs.lean`; `LockedPhase/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 28 theorems listed in `comparator.json`, each statement together with the definitions it uses, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets, so a copied definition is compared only through the selected theorems whose statements use it. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
+
+The script in `numerics/` checks the statements on examples; `numerics/README.md` says what each check tests, over what range, and whether it is exact or floating point. It is not part of the formal verification.
+
+## AI assistance
+
+The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. No external human reviewer has checked the formalization.

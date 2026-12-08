@@ -27,15 +27,18 @@ namespace LockedPhase
 
 /-! ## The axis lemma -/
 
-/-- At `z = 1` the Euler factor is the real number `(1 - 1/q)⁻¹`. -/
+/-- At `z = 1` the Euler factor is the real number `(1 - 1/q)⁻¹`. Stated for every real `q` as an identity
+of casts; it is an Euler factor for `q > 1`. -/
 theorem axis_real_one' (q : ℝ) : (1 - 1 / (q : ℂ))⁻¹ = (((1 - 1 / q)⁻¹ : ℝ) : ℂ) := by
   push_cast; rfl
 
-/-- At `z = -1` the Euler factor is the real number `(1 + 1/q)⁻¹`. -/
+/-- At `z = -1` the Euler factor is the real number `(1 + 1/q)⁻¹`. Stated for every real `q`; it is an
+Euler factor for `q > 1`. -/
 theorem axis_real_neg_one' (q : ℝ) : (1 - (-1) / (q : ℂ))⁻¹ = (((1 + 1 / q)⁻¹ : ℝ) : ℂ) := by
   push_cast; ring
 
-/-- At `z = εi` (`ε = ±1`) the Euler factor is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`. -/
+/-- At `z = εi` (`ε = ±1`) the Euler factor is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`. Stated for every
+real `q` (at `q = 0` both sides are `1`, since `1/0 = 0` in Lean); it is an Euler factor for `q > 1`. -/
 theorem axis_imag' (q : ℝ) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
     (1 - ε * I / (q : ℂ))⁻¹ =
       (((√(1 + (1 / q) ^ 2))⁻¹ : ℝ) : ℂ) * Complex.exp ((ε * arctan (1 / q) : ℝ) * I) := by
@@ -118,7 +121,8 @@ lemma cosh_half_sq (s : ℝ) : Real.cosh (s / 2) ^ 2 = (Real.exp s + Real.exp (-
   have h3 : Real.exp (s / 2) * Real.exp (-(s / 2)) = 1 := by rw [← Real.exp_add]; simp
   rw [h1, h2]; linear_combination (1 / 2 : ℝ) * h3
 
-/-- **The local moment generating function.** `E_{z ∈ μ₄} e^{t Re z / q} = cosh²(t/(2q))`. -/
+/-- **The local moment generating function.** `E_{z ∈ μ₄} e^{t Re z / q} = cosh²(t/(2q))`. Stated for
+every real `q`; at `q = 0` both sides are `1`, since `x/0 = 0` in Lean. -/
 theorem mgf_local' (t q : ℝ) :
     (1 / 4 : ℝ) * ∑ k : Fin 4, Real.exp (t * (mu4 k).re / q) = Real.cosh (t / (2 * q)) ^ 2 := by
   rw [show t / (2 * q) = (t / q) / 2 by ring, cosh_half_sq]

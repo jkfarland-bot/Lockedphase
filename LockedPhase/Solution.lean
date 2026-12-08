@@ -4,8 +4,17 @@ public import LockedPhase
 
 public section
 
-/-! Each theorem below has exactly the statement of its counterpart in `Challenge.lean` and is
-proved from the development. -/
+/-!
+# Proved solution
+
+Every statement of `LockedPhase/Challenge.lean` is proved, with the same name and type, in the
+development `LockedPhase/` that this module imports: `Local.lean` (the local factor), `Euler.lean`
+(Euler products over the odd primes), `Model.lean` (the axis lemma, the rotation principle, the
+joint mean and the rate function), `Constants.lean` (`Π_m`, the root-of-unity argument, the locking
+and pinning constants) and `Steps.lean` (the thirteen-step count). The definitions are those of
+`LockedPhase/Defs.lean`, compared by Comparator with the copies in `LockedPhase/Challenge.lean`
+through the theorems listed in `comparator.json` whose statements use them.
+-/
 
 open Real Filter Topology
 open Complex (I)
@@ -48,15 +57,18 @@ theorem R_mean {q : ℝ} (hq : 1 < q) : avg4 (fun z => R q z) = ((q ^ 2 / (q ^ 2
   apply R_mean'
   assumption
 
-/-- At `z = 1` the Euler factor is the real number `(1 - 1/q)⁻¹`. -/
+/-- At `z = 1` the Euler factor is the real number `(1 - 1/q)⁻¹`. Stated for every real `q` as an identity
+of casts; it is an Euler factor for `q > 1`. -/
 theorem axis_real_one (q : ℝ) : (1 - 1 / (q : ℂ))⁻¹ = (((1 - 1 / q)⁻¹ : ℝ) : ℂ) := by
   apply axis_real_one'
 
-/-- At `z = -1` the Euler factor is the real number `(1 + 1/q)⁻¹`. -/
+/-- At `z = -1` the Euler factor is the real number `(1 + 1/q)⁻¹`. Stated for every real `q`; it is an
+Euler factor for `q > 1`. -/
 theorem axis_real_neg_one (q : ℝ) : (1 - (-1) / (q : ℂ))⁻¹ = (((1 + 1 / q)⁻¹ : ℝ) : ℂ) := by
   apply axis_real_neg_one'
 
-/-- At `z = εi` (`ε = ±1`) the Euler factor is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`. -/
+/-- At `z = εi` (`ε = ±1`) the Euler factor is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`. Stated for every
+real `q` (at `q = 0` both sides are `1`, since `1/0 = 0` in Lean); it is an Euler factor for `q > 1`. -/
 theorem axis_imag (q : ℝ) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
     (1 - ε * I / (q : ℂ))⁻¹ =
       (((√(1 + (1 / q) ^ 2))⁻¹ : ℝ) : ℂ) * Complex.exp ((ε * arctan (1 / q) : ℝ) * I) := by
@@ -90,7 +102,8 @@ theorem phaseMean_eq {T : Type*} [Fintype T] [DecidableEq T] (r : T → ℝ) (hr
   apply phaseMean_eq'
   assumption
 
-/-- **The local moment generating function.** `E_{z ∈ μ₄} e^{t Re z / q} = cosh²(t/(2q))`. -/
+/-- **The local moment generating function.** `E_{z ∈ μ₄} e^{t Re z / q} = cosh²(t/(2q))`. Stated for
+every real `q`; at `q = 0` both sides are `1`, since `x/0 = 0` in Lean. -/
 theorem mgf_local (t q : ℝ) :
     (1 / 4 : ℝ) * ∑ k : Fin 4, Real.exp (t * (mu4 k).re / q) = Real.cosh (t / (2 * q)) ^ 2 := by
   apply mgf_local'

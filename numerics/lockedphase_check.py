@@ -5,7 +5,7 @@ Labels: EXACT (rational or Gaussian-integer arithmetic), HP (mpmath, 50 digits).
 OK or raises. The Euler products are checked to the precision a truncation at 10^6 allows, with the
 tail bounded by sum_{n > N} n^-2.
 
-Usage: python3 check/statements.py   (needs mpmath and sympy)
+Usage: python3 numerics/lockedphase_check.py   (needs mpmath and sympy)
 """
 
 from fractions import Fraction as Fr
@@ -106,8 +106,7 @@ ok("pinConst_eq  [HP]")
 for m in range(1, 7):
     Pm = prod_over(lambda q: mp.cos(m * mp.atan(1 / q)) ** 2)
     assert Pm > 0
-    print(f"    Pi_{m} ~ {mp.nstr(Pm, 10)}")
-ok("Pi_pos for m <= 6 (value of the truncated product)  [HP]")
+ok("truncated products for m <= 6 are positive (consistent with Pi_pos; not a proof)  [HP]")
 
 # ---------------------------------------------------------------- not a root of unity
 for q in range(2, 200):

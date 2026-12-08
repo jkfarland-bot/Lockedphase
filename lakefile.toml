@@ -1,6 +1,6 @@
 name = "LockedPhase"
 version = "1.0.0"
-defaultTargets = ["LockedPhase"]
+defaultTargets = ["LockedPhase", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -12,8 +12,8 @@ name = "LockedPhase"
 
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
+roots = ["LockedPhase.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["LockedPhase.Solution"]

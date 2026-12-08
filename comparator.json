@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "LockedPhase.Challenge",
+  "solution_module": "LockedPhase.Solution",
   "theorem_names": [
     "LockedPhase.R_eq_div_conj",
     "LockedPhase.phase_eq_exp",
