@@ -2,7 +2,9 @@
 
 Lean 4 / Mathlib formalization of the model constants of the argument law of a pinned quartic L-value: the finite, local and Euler-product part of the random model `Θ = -arctan(1/2) + Σ_{q odd} s_q`, where `z_q = χ(q)` is uniform on `μ₄` and each prime moves either the modulus or the phase of `L(1, χ̄)`. No L-function and no limit over the family of primes appears.
 
-Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean* (to be posted on Zenodo, 2026; the DOI will be added at release).
+Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean* (Zenodo, 2026), doi:[10.5281/zenodo.24988558](https://doi.org/10.5281/zenodo.24988558).
+
+Software archive: doi:[10.5281/zenodo.24987863](https://doi.org/10.5281/zenodo.24987863) (all versions).
 
 `mu4 k = i^k`. `R q z = (1 - z̄/q)/(1 - z/q)` is the squared phase `w/w̄` of the Euler factor `w = (1 - z/q)⁻¹`. `avg4 F` is the mean over `μ₄`. `modelSum w x = Σ_q z_q w_q`. `phaseMean r m` is the model mean of `∏_q R_{r_q}(z_q)^m` over independent uniform `z_q ∈ μ₄`. `ang q = arctan(1/q)`, `Pi m = ∏_{q odd} cos²(m arctan(1/q))`, `lockConst = Π₁ · i (3 - 4i)/5`. `Lambda4 t = Σ_{q odd} log cosh²(t/(2q))` and `Lambda2 t = Σ_{q odd} log cosh(t/q)`.
 
