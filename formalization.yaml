@@ -85,7 +85,7 @@ fidelity:
     statements are about sets of odd primes as a Finset of natural numbers. The field status.axioms lists axioms
     beyond Lean's standard propext, Quot.sound and Classical.choice, which the proofs use; there are none.
 review:
-  status: self-assessed
+  status: agent-reviewed
   reviewers:
   - Joseph S. Farland
   notes: 'The definitions in LockedPhase/Challenge.lean are copied verbatim from the development. Comparator checks
