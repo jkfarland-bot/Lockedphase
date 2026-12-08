@@ -67,4 +67,4 @@ The script in `numerics/` checks the statements on examples; `numerics/README.md
 
 ## AI assistance
 
-The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. No external human reviewer has checked the formalization.
+The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the Challenge statements with the companion paper on 8 December 2026; its report is `review/challenge_review_2026-12-08.md`. No external human reviewer has checked the formalization.
