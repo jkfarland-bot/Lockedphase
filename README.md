@@ -11,8 +11,9 @@ Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: t
 The local factor:
 
 - `R_eq_div_conj`: `R q z = w / w̄` with `w = (1 - z/q)⁻¹`.
+- `one_add_I_mul_eq`: `1 + ix = √(1 + x²) e^{i arctan x}`.
 - `phase_eq_exp`: `(1 + ix)/(1 - ix) = e^{2i arctan x}`.
-- `factor_at_two`: `(3 - 4i)/5 = e^{-2i arctan(1/2)}` (the factor at `2`).
+- `factor_at_two`, `R_two_neg_I`: `(3 - 4i)/5 = e^{-2i arctan(1/2)}`, and `R_2(-i) = (3 - 4i)/5` (the factor at `2`).
 - `centre_eq`: `arctan(3/4) = π/2 - 2 arctan(1/2)` (the centre of the locked phase).
 - `exp_centre`: `e^{i arctan(3/4)} = (4 + 3i)/5 = i (3 - 4i)/5`.
 - `R_mean_pow`: for `q > 1`, the mean of `R_q^m` over `μ₄` is `cos²(m arctan(1/q))`.
@@ -25,12 +26,14 @@ The model:
 - `rotation_re_im`, `rotation_symm`: its real and imaginary parts have the same law, and that law is symmetric.
 - `phaseMean_eq`: the model mean of `∏_q R_q(z_q)^m` is `∏_q cos²(m arctan(1/q))`.
 - `mgf_local`: `E_{z ∈ μ₄} e^{t Re z/q} = cosh²(t/(2q))` (stated for every real `q`; at `q = 0` both sides are `1`).
-- `Lambda4_eq`: `Λ₄(t) = 2Λ₂(t/2)`.
+- `Lambda4_eq`, `summable_Lambda2`, `summable_Lambda4`: both series converge for every `t`, and `Λ₄(t) = 2Λ₂(t/2)`. That `Λ₄` and `Λ₂` are the log moment generating functions of the infinite model sums (limits of the finite ones) is in the paper, not formalized.
 
 The constants:
 
 - `hasProd_Pi_one`, `Pi_one`: `Π₁ = ∏_{q odd} (1 + q⁻²)⁻¹ = π²/12`.
-- `hasProd_Pi_two`, `Pi_two`: `Π₂ = ∏_{q odd} ((1 - q⁻²)/(1 + q⁻²))² = 4/9`.
+- `hasProd_Pi_two`, `Pi_two`: `Π₂ = ∏_{q odd} cos²(2 arctan(1/q)) = 4/9`.
+- `hasProd_one_add_inv_sq`, `hasProd_ratio_sq`: the same products as `∏_{q odd} (1 + q⁻²)⁻¹ = π²/12` and `∏_{q odd} ((1 - q⁻²)/(1 + q⁻²))² = 4/9`.
+- `hasProd_Pi`: for every `m`, the product defining `Π_m` converges to `Π_m`.
 - `not_rootOfUnity`: for an integer `q ≥ 2`, `(q + i)/(q - i)` is not a root of unity.
 - `cos_ne_zero`: `cos(m arctan(1/q)) ≠ 0` for every integer `q ≥ 2` and every `m`.
 - `Pi_pos`: `Π_m > 0` for every `m`.
@@ -40,7 +43,7 @@ The constants:
 
 The thirteen-step count (`firstTwelve`, `firstThirteen`: the twelve and thirteen smallest odd primes):
 
-- `twelve_steps_short`: if at most `12` odd primes move the phase, `-arctan(1/2) - Σ_{q ∈ S} arctan(1/q) > -π/2`.
+- `twelve_steps_short`: for any set `S` of at most `12` odd primes, `-arctan(1/2) - Σ_{q ∈ S} arctan(1/q) > -π/2` (the configuration with every step downward; since each step is at least `-arctan(1/q)`, any signs follow, in the paper).
 - `thirteen_steps_cross`: the thirteen smallest odd primes, all moving it down, give `-arctan(1/2) - Σ_{q ≤ 43} arctan(1/q) < -π/2`.
 
 So the model's phase reaches `-π/2` with `13` nonzero steps and no fewer. The partial sums are computed exactly: their tangents are `643251602/326272379 < 2` after twelve primes and `151276169/72359247 > 2` after thirteen, and `π/2 - arctan(1/2) = arctan 2`.

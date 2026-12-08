@@ -203,6 +203,51 @@ theorem Pi_pos' (m : ℕ) : 0 < Pi m := by
     rw [Real.cos_sq']; ring
   exact lt_of_le_of_ne (tprod_nonneg (fun q => sq_nonneg _)) hne.symm
 
+/-- `Π_m` is the value of a convergent product, for every `m`. -/
+theorem hasProd_Pi' (m : ℕ) :
+    HasProd (fun q : OddPrime => Real.cos (m * ang q) ^ 2) (Pi m) :=
+  (multipliable_Pi m).hasProd
+
+/-- `∏_{q odd} (1 + q⁻²)⁻¹ = π²/12`. -/
+theorem hasProd_one_add_inv_sq' :
+    HasProd (fun q : OddPrime => (1 + (1 / ((q.1 : ℕ) : ℝ)) ^ 2)⁻¹) (π ^ 2 / 12) := by
+  convert hasProd_Pi_one' using 1
+  funext q
+  rw [ang, cos_sq_arctan, one_div, one_div]
+
+/-- `∏_{q odd} ((1 - q⁻²)/(1 + q⁻²))² = 4/9`. -/
+theorem hasProd_ratio_sq' :
+    HasProd (fun q : OddPrime => ((1 - (1 / ((q.1 : ℕ) : ℝ)) ^ 2) / (1 + (1 / ((q.1 : ℕ) : ℝ)) ^ 2)) ^ 2)
+      (4 / 9) := by
+  convert hasProd_Pi_two' using 1
+  funext q
+  rw [ang, cos_two_arctan]
+
+lemma log_cosh_nonneg (x : ℝ) : 0 ≤ Real.log (Real.cosh x) :=
+  Real.log_nonneg (Real.one_le_cosh x)
+
+lemma log_cosh_le (x : ℝ) : Real.log (Real.cosh x) ≤ x ^ 2 / 2 := by
+  have h := Real.cosh_le_exp_half_sq x
+  have h0 : 0 < Real.cosh x := Real.cosh_pos x
+  calc Real.log (Real.cosh x) ≤ Real.log (Real.exp (x ^ 2 / 2)) := Real.log_le_log h0 h
+    _ = x ^ 2 / 2 := Real.log_exp _
+
+/-- The series `Λ₂(t) = ∑_{q odd} log cosh(t/q)` converges, for every `t`. -/
+theorem summable_Lambda2' (t : ℝ) :
+    Summable (fun q : OddPrime => Real.log (Real.cosh (t / ((q.1 : ℕ) : ℝ)))) := by
+  refine Summable.of_nonneg_of_le (fun q => log_cosh_nonneg _) (fun q => ?_)
+    (summable_inv_sq.mul_left (t ^ 2 / 2))
+  refine (log_cosh_le _).trans (le_of_eq ?_)
+  rw [div_pow, div_pow]; ring
+
+/-- The series `Λ₄(t) = ∑_{q odd} log cosh²(t/(2q))` converges, for every `t`. -/
+theorem summable_Lambda4' (t : ℝ) :
+    Summable (fun q : OddPrime => Real.log (Real.cosh (t / (2 * ((q.1 : ℕ) : ℝ))) ^ 2)) := by
+  have h := (summable_Lambda2' (t / 2)).mul_left 2
+  convert h using 2 with q
+  rw [Real.log_pow, show t / (2 * ((q.1 : ℕ) : ℝ)) = t / 2 / ((q.1 : ℕ) : ℝ) by ring]
+  push_cast; ring
+
 /-! ## The model mean converges to `Π_m` -/
 
 theorem phaseMeanS_eq (S : Finset OddPrime) (m : ℕ) :

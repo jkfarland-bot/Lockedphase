@@ -47,10 +47,14 @@ related_formalizations:
   note: LocalModel (doi:10.5281/zenodo.24808629) formalizes the moduli |1 - z/q|^{-2} of the same model; its hasProd_one_add_sq
     is the reciprocal of Pi_1. No code is shared beyond the Euler product above.
 status:
-  scope: 'Formalized: every statement of Theorems A, 1.1 and 1.2 of the companion paper and every lemma, proposition
-    and corollary of its Sections 3 to 6. Not formalized: the arithmetic identities of its Section 2 (the formula
-    for B_{1,chi}, the locked-phase identity, the class number formula), which motivate the model, and any passage
-    from the model to the primes p, which the paper does not claim.'
+  scope: 'Formalized: the statements of Theorems A, 1.1 and 1.2 of the companion paper and of the lemmas, propositions
+    and corollaries of its Sections 3 to 6, as listed in the alignment. In Theorem 1.1(3) the formal statements
+    are the local identity, the convergence of both series and Lambda_4 = 2 Lambda_2(./2); that these series are
+    the log moment generating functions of the infinite model sums is in the paper. Theorem 1.2 is formalized for
+    the configuration with every step downward; the extension to any signs is a one-line remark in the paper. Not
+    formalized: the arithmetic identities of Section 2 (the formula for B_{1,chi}, the locked-phase identity, the
+    class number formula), the almost sure convergence of the model series, and any passage from the model to the
+    primes p, which the paper does not claim.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -73,22 +77,27 @@ fidelity:
   divergences: mu_4 is indexed by Fin 4 through k -> i^k, and model means are finite averages over the functions
     from a finite index type to Fin 4; there is no probability library. R q z is (1 - conj z/q)/(1 - z/q), the squared
     phase of the Euler factor (1 - z/q)^{-1}, evaluated in the paper at z = conj chi(q). The odd primes are the
-    subtype of Nat.Primes outside {2}. Pi m is a tprod; hasProd_Pi_one, hasProd_Pi_two and the multipliability used
-    in tendsto_phaseMean show that the products converge. axis_real_one, axis_real_neg_one, axis_imag and mgf_local
-    are stated for every real q; they are Euler factors and local moment generating functions for q > 1, and at
-    q = 0 both sides reduce to 1 through 1/0 = 0. Lambda4 and Lambda2 are tsums over the odd primes, and Lambda4_eq
-    is an identity of tsums, termwise. The thirteen-step statements are about sets of odd primes as a Finset of
-    natural numbers.
+    subtype of Nat.Primes outside {2}. Pi m is a tprod; hasProd_Pi_one, hasProd_Pi_two and the multipliability of
+    hasProd_Pi show that the products converge (Pi_pos alone would also hold for the junk value 1 of a non-multipliable
+    tprod). axis_real_one, axis_real_neg_one, axis_imag and mgf_local are stated for every real q; they are Euler
+    factors and local moment generating functions for q > 1, and at q = 0 both sides reduce to 1 through 1/0 = 0.
+    Lambda4 and Lambda2 are tsums over the odd primes, and Lambda4_eq is an identity of tsums, termwise. The thirteen-step
+    statements are about sets of odd primes as a Finset of natural numbers. The field status.axioms lists axioms
+    beyond Lean's standard propext, Quot.sound and Classical.choice, which the proofs use; there are none.
 review:
   status: self-assessed
   reviewers:
   - Joseph S. Farland
   notes: 'The definitions in LockedPhase/Challenge.lean are copied verbatim from the development. Comparator checks
-    the 28 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
+    the 35 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/lockedphase_check.py checks the statements
-    on examples (see numerics/README.md); it is not part of the formal verification. No external referee has reviewed
-    the paper or the formalization.'
+    on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 every statement
+    of the Challenge file was compared with the companion paper, the README, this file and the numerics by an independent
+    reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in writing the development; its report
+    is review/challenge_review_2026-12-08.md. It found no mismatch between the Lean statements and the paper; the
+    changes it required, in the paper, the README, this file and the numerics, were made before submission. This
+    is an AI review: no external human referee has reviewed the paper or the formalization.'
 alignment:
   namespace: LockedPhase
   statements:
@@ -96,8 +105,16 @@ alignment:
     lean: LockedPhase.R_eq_div_conj
     module: LockedPhase.Challenge
     status: proved
-  - source: Lemma 3.1
+  - source: 'Lemma 3.1: 1 + ix = sqrt(1 + x^2) e^{i arctan x}'
+    lean: LockedPhase.one_add_I_mul_eq
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Lemma 3.1: (1 + ix)/(1 - ix) = e^{2i arctan x}'
     lean: LockedPhase.phase_eq_exp
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Theorem A(2): R_2(-i) = (3 - 4i)/5'
+    lean: LockedPhase.R_two_neg_I
     module: LockedPhase.Challenge
     status: proved
   - source: 'Corollary 3.2: the factor at 2'
@@ -156,6 +173,14 @@ alignment:
     lean: LockedPhase.Lambda4_eq
     module: LockedPhase.Challenge
     status: proved
+  - source: 'Theorem 1.1(3): the series Lambda_2 converges'
+    lean: LockedPhase.summable_Lambda2
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Theorem 1.1(3): the series Lambda_4 converges'
+    lean: LockedPhase.summable_Lambda4
+    module: LockedPhase.Challenge
+    status: proved
   - source: 'Proposition 5.1; Theorem A(3): Pi_1 as a product'
     lean: LockedPhase.hasProd_Pi_one
     module: LockedPhase.Challenge
@@ -170,6 +195,18 @@ alignment:
     status: proved
   - source: 'Proposition 5.1: Pi_2 = 4/9'
     lean: LockedPhase.Pi_two
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Proposition 5.1; Theorem A(3): prod (1 + q^-2)^-1 = pi^2/12'
+    lean: LockedPhase.hasProd_one_add_inv_sq
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Proposition 5.1; Theorem A(3): prod ((1 - q^-2)/(1 + q^-2))^2 = 4/9'
+    lean: LockedPhase.hasProd_ratio_sq
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Corollary 5.3: the product defining Pi_m converges'
+    lean: LockedPhase.hasProd_Pi
     module: LockedPhase.Challenge
     status: proved
   - source: Proposition 5.2; Theorem A(4)

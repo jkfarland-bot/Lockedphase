@@ -49,7 +49,7 @@ theorem axis_imag' (q : ℝ) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
     rw [show (1 - ((1 : ℝ) : ℂ) * I / (q : ℂ)) = 1 - I * ((1 / q : ℝ) : ℂ) by push_cast; ring, h,
       mul_inv, ← Complex.exp_neg, neg_neg]
     push_cast; ring_nf
-  · have h := one_add_I_mul_eq (1 / q)
+  · have h := one_add_I_mul_eq' (1 / q)
     rw [show (1 - ((-1 : ℝ) : ℂ) * I / (q : ℂ)) = 1 + I * ((1 / q : ℝ) : ℂ) by push_cast; ring, h,
       mul_inv, ← Complex.exp_neg]
     push_cast; ring_nf

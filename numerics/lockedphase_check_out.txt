@@ -8,6 +8,15 @@ OK  mgf_local  [HP]
 OK  hasProd_Pi_one: 0.822467089167 vs pi^2/12 = 0.822467033424  [HP, truncated]
 OK  hasProd_Pi_two: 0.444444564935 vs 4/9  [HP, truncated]
 OK  pinConst_eq  [HP]
-OK  truncated products for m <= 6 are positive (consistent with Pi_pos; not a proof)  [HP]
+    m = 1: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.948683
+    m = 2: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.8
+    m = 3: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.56921
+    m = 4: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.28
+    m = 5: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.0379473
+    m = 6: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.352
+    m = 7: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.187904
+    m = 8: min over the first 2000 odd primes of |cos(m arctan(1/q))| = 0.00836805
+OK  cos(m arctan(1/q)) != 0 on the first 2000 odd primes, m <= 8 (consistent with cos_ne_zero; not a proof)  [30 digits]
 OK  not_rootOfUnity: the trace 2(q^2 - 1)/(q^2 + 1) lies in (1, 2) for 2 <= q < 200  [EXACT]
-OK  twelve_steps_short, thirteen_steps_cross: tan of the partial sums 1.9715... < 2 < 2.0906...  [EXACT]
+    tangent after 12 primes = 643251602/326272379 = 1.9715171844; after 13 = 2.0906266341
+OK  twelve_steps_short, thirteen_steps_cross: tangents of the partial sums < 2 after 12 primes, > 2 after 13  [EXACT]

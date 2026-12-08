@@ -34,7 +34,8 @@ theorem R_eq_div_conj' (q : ℝ) (z : ℂ) :
   unfold R
   rw [map_inv₀, map_sub, map_one, map_div₀, Complex.conj_ofReal, div_inv_eq_mul, div_eq_mul_inv, mul_comm]
 
-lemma one_add_I_mul_eq (x : ℝ) :
+/-- `1 + ix = √(1 + x²) e^{i arctan x}` (Lemma 3.1, first identity). -/
+theorem one_add_I_mul_eq' (x : ℝ) :
     (1 + I * x : ℂ) = (√(1 + x ^ 2) : ℝ) * Complex.exp (arctan x * I) := by
   have hs : 0 < √(1 + x ^ 2) := Real.sqrt_pos.mpr (by positivity)
   rw [exp_mul_I, ← ofReal_cos, ← ofReal_sin, Real.cos_arctan, Real.sin_arctan]
@@ -42,7 +43,7 @@ lemma one_add_I_mul_eq (x : ℝ) :
 
 lemma one_sub_I_mul_eq (x : ℝ) :
     (1 - I * x : ℂ) = (√(1 + x ^ 2) : ℝ) * Complex.exp (-(arctan x * I)) := by
-  have h := one_add_I_mul_eq (-x)
+  have h := one_add_I_mul_eq' (-x)
   rw [Real.arctan_neg, neg_sq, Complex.ofReal_neg, Complex.ofReal_neg, neg_mul] at h
   rw [← h]; ring
 
@@ -51,7 +52,7 @@ theorem phase_eq_exp' (x : ℝ) :
     (1 + I * x) / (1 - I * x) = Complex.exp (2 * arctan x * I) := by
   have hs : ((√(1 + x ^ 2) : ℝ) : ℂ) ≠ 0 :=
     ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (by positivity)).ne'
-  rw [one_add_I_mul_eq, one_sub_I_mul_eq, mul_div_mul_left _ _ hs, ← Complex.exp_sub]
+  rw [one_add_I_mul_eq', one_sub_I_mul_eq, mul_div_mul_left _ _ hs, ← Complex.exp_sub]
   congr 1; ring
 
 /-- The factor at `2`: `(3 - 4i)/5 = e^{-2i arctan(1/2)}`. -/
@@ -77,7 +78,7 @@ theorem centre_eq' : arctan (3 / 4) = π / 2 - 2 * arctan (1 / 2) := by
 theorem exp_centre' :
     Complex.exp (arctan (3 / 4) * I) = (4 + 3 * I) / 5 ∧ ((4 + 3 * I) / 5 : ℂ) = I * ((3 - 4 * I) / 5) := by
   constructor
-  · have h := one_add_I_mul_eq (3 / 4)
+  · have h := one_add_I_mul_eq' (3 / 4)
     have hs : √(1 + (3 / 4 : ℝ) ^ 2) = 5 / 4 := by
       rw [show (1 + (3 / 4 : ℝ) ^ 2) = (5 / 4) ^ 2 by norm_num]
       exact Real.sqrt_sq (by norm_num)
@@ -151,5 +152,11 @@ theorem R_mean' {q : ℝ} (hq : 1 < q) : avg4 (fun z => R q z) = ((q ^ 2 / (q ^ 
   rw [h, cos_sq_arctan]
   have : q ≠ 0 := by linarith
   congr 1; field_simp
+
+/-- **The factor at `2`** as a squared phase: `R_2(-i) = (3 - 4i)/5`, the value at `z = conj(χ(2)) = -i`. -/
+theorem R_two_neg_I' : R 2 (-I) = (3 - 4 * I) / 5 := by
+  rw [R_neg_I, factor_at_two']
+  congr 1
+  ring
 
 end LockedPhase

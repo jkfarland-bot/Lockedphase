@@ -29,7 +29,14 @@
     "LockedPhase.lockConst_eq",
     "LockedPhase.pinConst_eq",
     "LockedPhase.twelve_steps_short",
-    "LockedPhase.thirteen_steps_cross"
+    "LockedPhase.thirteen_steps_cross",
+    "LockedPhase.one_add_I_mul_eq",
+    "LockedPhase.R_two_neg_I",
+    "LockedPhase.hasProd_Pi",
+    "LockedPhase.hasProd_one_add_inv_sq",
+    "LockedPhase.hasProd_ratio_sq",
+    "LockedPhase.summable_Lambda2",
+    "LockedPhase.summable_Lambda4"
   ],
   "definition_names": [],
   "permitted_axioms": [

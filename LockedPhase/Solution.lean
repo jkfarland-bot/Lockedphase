@@ -173,4 +173,39 @@ theorem thirteen_steps_cross :
       -arctan (1 / 2) - ∑ q ∈ firstThirteen, arctan (1 / (q : ℝ)) < -(π / 2) := by
   apply thirteen_steps_cross'
 
+/-- `1 + ix = √(1 + x²) e^{i arctan x}` (Lemma 3.1, first identity). -/
+theorem one_add_I_mul_eq (x : ℝ) :
+    (1 + I * x : ℂ) = (√(1 + x ^ 2) : ℝ) * Complex.exp (arctan x * I) := by
+  apply one_add_I_mul_eq'
+
+/-- **The factor at `2`** as a squared phase: `R_2(-i) = (3 - 4i)/5`, the value at `z = conj(χ(2)) = -i`. -/
+theorem R_two_neg_I : R 2 (-I) = (3 - 4 * I) / 5 := by
+  apply R_two_neg_I'
+
+/-- `Π_m` is the value of a convergent product, for every `m`. -/
+theorem hasProd_Pi (m : ℕ) :
+    HasProd (fun q : OddPrime => Real.cos (m * ang q) ^ 2) (Pi m) := by
+  apply hasProd_Pi'
+
+/-- `∏_{q odd} (1 + q⁻²)⁻¹ = π²/12`. -/
+theorem hasProd_one_add_inv_sq :
+    HasProd (fun q : OddPrime => (1 + (1 / ((q.1 : ℕ) : ℝ)) ^ 2)⁻¹) (π ^ 2 / 12) := by
+  apply hasProd_one_add_inv_sq'
+
+/-- `∏_{q odd} ((1 - q⁻²)/(1 + q⁻²))² = 4/9`. -/
+theorem hasProd_ratio_sq :
+    HasProd (fun q : OddPrime => ((1 - (1 / ((q.1 : ℕ) : ℝ)) ^ 2) / (1 + (1 / ((q.1 : ℕ) : ℝ)) ^ 2)) ^ 2)
+      (4 / 9) := by
+  apply hasProd_ratio_sq'
+
+/-- The series `Λ₂(t) = ∑_{q odd} log cosh(t/q)` converges, for every `t`. -/
+theorem summable_Lambda2 (t : ℝ) :
+    Summable (fun q : OddPrime => Real.log (Real.cosh (t / ((q.1 : ℕ) : ℝ)))) := by
+  apply summable_Lambda2'
+
+/-- The series `Λ₄(t) = ∑_{q odd} log cosh²(t/(2q))` converges, for every `t`. -/
+theorem summable_Lambda4 (t : ℝ) :
+    Summable (fun q : OddPrime => Real.log (Real.cosh (t / (2 * ((q.1 : ℕ) : ℝ))) ^ 2)) := by
+  apply summable_Lambda4'
+
 end LockedPhase

@@ -45,7 +45,9 @@ ok("factor_at_two, centre_eq, exp_centre  [HP; the last identity EXACT]")
 
 # ---------------------------------------------------------------- axis lemma
 for q in [3, 7, 19]:
-    assert mp.im(1 / (1 - mp.mpf(1) / q)) == 0 and mp.im(1 / (1 + mp.mpf(1) / q)) == 0
+    one = mp.mpc(1, 0)
+    assert mp.almosteq(1 / (1 - one / q), mp.mpc(1 / (1 - mp.mpf(1) / q), 0), 1e-45)
+    assert mp.almosteq(1 / (1 - (-one) / q), mp.mpc(1 / (1 + mp.mpf(1) / q), 0), 1e-45)
     for e in [1, -1]:
         lhs = 1 / (1 - e * I / q)
         rhs = mp.exp(e * mp.atan(mp.mpf(1) / q) * I) / mp.sqrt(1 + mp.mpf(1) / q ** 2)
@@ -101,12 +103,16 @@ assert abs(P1 / (mp.pi ** 2 / 12) - 1) < tail
 assert abs(P2 / (mp.mpf(4) / 9) - 1) < 4 * tail
 ok(f"hasProd_Pi_one: {mp.nstr(P1, 12)} vs pi^2/12 = {mp.nstr(mp.pi**2/12, 12)}  [HP, truncated]")
 ok(f"hasProd_Pi_two: {mp.nstr(P2, 12)} vs 4/9  [HP, truncated]")
-assert mp.almosteq(mp.cos(mp.atan(mp.mpf(1) / 2)) ** 2 * mp.pi ** 2 / 12, mp.pi ** 2 / 15, 1e-25)
+mp.mp.dps = 50
+assert mp.almosteq(mp.cos(mp.atan(mp.mpf(1) / 2)) ** 2 * mp.pi ** 2 / 12, mp.pi ** 2 / 15, 1e-45)
+assert mp.almosteq(mp.cos(mp.atan(mp.mpf(1) / 2)) ** 2, mp.mpf(4) / 5, 1e-45)
 ok("pinConst_eq  [HP]")
-for m in range(1, 7):
-    Pm = prod_over(lambda q: mp.cos(m * mp.atan(1 / q)) ** 2)
-    assert Pm > 0
-ok("truncated products for m <= 6 are positive (consistent with Pi_pos; not a proof)  [HP]")
+mp.mp.dps = 30
+for m in range(1, 9):
+    mn = min(abs(mp.cos(m * mp.atan(mp.mpf(1) / q))) for q in odd_primes[:2000])
+    assert mn > 0
+    print(f"    m = {m}: min over the first 2000 odd primes of |cos(m arctan(1/q))| = {mp.nstr(mn, 6)}")
+ok("cos(m arctan(1/q)) != 0 on the first 2000 odd primes, m <= 8 (consistent with cos_ne_zero; not a proof)  [30 digits]")
 
 # ---------------------------------------------------------------- not a root of unity
 for q in range(2, 200):
@@ -124,7 +130,8 @@ for k, q in enumerate(P13, 1):
     if k == 12:
         assert r == Fr(643251602, 326272379) and r < 2
 assert r == Fr(151276169, 72359247) and r > 2
+print(f"    tangent after 12 primes = 643251602/326272379 = {float(Fr(643251602, 326272379)):.10f}; after 13 = {float(r):.10f}")
 s12 = mp.fsum(mp.atan(mp.mpf(1) / q) for q in P13[:12])
 s13 = s12 + mp.atan(mp.mpf(1) / 43)
 assert s12 < mp.atan(2) < s13
-ok("twelve_steps_short, thirteen_steps_cross: tan of the partial sums 1.9715... < 2 < 2.0906...  [EXACT]")
+ok("twelve_steps_short, thirteen_steps_cross: tangents of the partial sums < 2 after 12 primes, > 2 after 13  [EXACT]")
