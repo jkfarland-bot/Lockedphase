@@ -114,3 +114,18 @@ for q in range(2, 200):
     tr = Fr(2 * (q * q - 1), q * q + 1)
     assert 1 < tr < 2 and tr.denominator != 1
 ok("not_rootOfUnity: the trace 2(q^2 - 1)/(q^2 + 1) lies in (1, 2) for 2 <= q < 200  [EXACT]")
+
+# ---------------------------------------------------------------- thirteen steps
+P13 = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
+r = Fr(0)
+for k, q in enumerate(P13, 1):
+    y = Fr(1, q)
+    assert r * y < 1
+    r = (r + y) / (1 - r * y)
+    if k == 12:
+        assert r == Fr(643251602, 326272379) and r < 2
+assert r == Fr(151276169, 72359247) and r > 2
+s12 = mp.fsum(mp.atan(mp.mpf(1) / q) for q in P13[:12])
+s13 = s12 + mp.atan(mp.mpf(1) / 43)
+assert s12 < mp.atan(2) < s13
+ok("twelve_steps_short, thirteen_steps_cross: tan of the partial sums 1.9715... < 2 < 2.0906...  [EXACT]")

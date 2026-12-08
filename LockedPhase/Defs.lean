@@ -16,6 +16,7 @@ public import Mathlib
 * `ang q = arctan(1/q)`, `Pi m = ∏_{q odd} cos²(m arctan(1/q))`.
 * `phaseMeanS S m`, the model mean over a finite set `S` of odd primes.
 * `lockConst = Π₁ · i (3 - 4i)/5`, the locking constant.
+* `firstTwelve`, `firstThirteen`: the twelve and thirteen smallest odd primes.
 * `Lambda4`, `Lambda2`: the log moment generating functions of either coordinate of
   `∑_q z_q/q` (`z_q ∈ μ₄`) and of `∑_q ε_q/q` (`ε_q = ±1`), over the odd primes.
 -/
@@ -69,5 +70,11 @@ def Lambda4 (t : ℝ) : ℝ := ∑' q : OddPrime, Real.log (Real.cosh (t / (2 * 
 
 /-- The log moment generating function of the real model `∑_q ε_q/q`, `ε_q = ±1`. -/
 def Lambda2 (t : ℝ) : ℝ := ∑' q : OddPrime, Real.log (Real.cosh (t / ((q.1 : ℕ) : ℝ)))
+
+/-- The twelve smallest odd primes. -/
+def firstTwelve : Finset ℕ := {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41}
+
+/-- The thirteen smallest odd primes. -/
+def firstThirteen : Finset ℕ := insert 43 firstTwelve
 
 end LockedPhase

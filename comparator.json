@@ -27,7 +27,9 @@
     "LockedPhase.Pi_pos",
     "LockedPhase.tendsto_phaseMean",
     "LockedPhase.lockConst_eq",
-    "LockedPhase.pinConst_eq"
+    "LockedPhase.pinConst_eq",
+    "LockedPhase.twelve_steps_short",
+    "LockedPhase.thirteen_steps_cross"
   ],
   "definition_names": [],
   "permitted_axioms": [

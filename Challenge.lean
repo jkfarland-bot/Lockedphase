@@ -63,6 +63,12 @@ def Lambda4 (t : ℝ) : ℝ := ∑' q : OddPrime, Real.log (Real.cosh (t / (2 * 
 def Lambda2 (t : ℝ) : ℝ := ∑' q : OddPrime, Real.log (Real.cosh (t / ((q.1 : ℕ) : ℝ)))
 
 
+/-- The twelve smallest odd primes. -/
+def firstTwelve : Finset ℕ := {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41}
+
+/-- The thirteen smallest odd primes. -/
+def firstThirteen : Finset ℕ := insert 43 firstTwelve
+
 theorem R_eq_div_conj (q : ℝ) (z : ℂ) :
     R q z = (1 - z / q)⁻¹ / (starRingEnd ℂ) ((1 - z / q)⁻¹) := by
   sorry
@@ -189,6 +195,19 @@ theorem lockConst_eq :
 `(1 + 2⁻²)⁻¹ = cos²(arctan(1/2))` at `2`. -/
 theorem pinConst_eq :
     Real.cos (arctan (1 / 2)) ^ 2 * Pi 1 = π ^ 2 / 15 ∧ Real.cos (arctan (1 / 2)) ^ 2 = 4 / 5 := by
+  sorry
+
+/-- **Twelve steps are not enough.** If at most `12` odd primes move the phase, then
+`-arctan(1/2) - ∑_{q ∈ S} arctan(1/q) > -π/2`. -/
+theorem twelve_steps_short (S : Finset ℕ) (hS : ∀ q ∈ S, q.Prime ∧ q ≠ 2) (hc : S.card ≤ 12) :
+    -(π / 2) < -arctan (1 / 2) - ∑ q ∈ S, arctan (1 / (q : ℝ)) := by
+  sorry
+
+/-- **Thirteen steps cross.** The thirteen smallest odd primes, all moving the phase down, give
+`-arctan(1/2) - ∑_{q ≤ 43} arctan(1/q) < -π/2`. -/
+theorem thirteen_steps_cross :
+    (firstThirteen.card = 13 ∧ ∀ q ∈ firstThirteen, q.Prime ∧ q ≠ 2) ∧
+      -arctan (1 / 2) - ∑ q ∈ firstThirteen, arctan (1 / (q : ℝ)) < -(π / 2) := by
   sorry
 
 end LockedPhase

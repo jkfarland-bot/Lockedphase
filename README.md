@@ -36,6 +36,13 @@ The constants:
 - `lockConst_eq`: the locking constant is `(π²/12)(4 + 3i)/5 = Π₁ e^{i arctan(3/4)}`.
 - `pinConst_eq`: the pinning constant `(4/5) Π₁ = π²/15`, with `4/5 = cos²(arctan(1/2))` the factor at `2`.
 
+The thirteen-step count (`firstTwelve`, `firstThirteen`: the twelve and thirteen smallest odd primes):
+
+- `twelve_steps_short`: if at most `12` odd primes move the phase, `-arctan(1/2) - Σ_{q ∈ S} arctan(1/q) > -π/2`.
+- `thirteen_steps_cross`: the thirteen smallest odd primes, all moving it down, give `-arctan(1/2) - Σ_{q ≤ 43} arctan(1/q) < -π/2`.
+
+So the model's phase reaches `-π/2` with `13` nonzero steps and no fewer. The partial sums are computed exactly: their tangents are `643251602/326272379 < 2` after twelve primes and `151276169/72359247 > 2` after thirteen, and `π/2 - arctan(1/2) = arctan 2`.
+
 `not_rootOfUnity` uses the trace: `z + z⁻¹ = 2(q² - 1)/(q² + 1)` lies strictly between `1` and `2`, while the trace of a root of unity is a rational algebraic integer, hence an integer.
 
 `zetaN` and its Euler product (`LockedPhase/Euler.lean`) are copied, with their proofs, from the author's [FixedOrderFactor-lean](https://github.com/jkfarland-bot/FixedOrderFactor-lean), as reused in [LocalModel](https://github.com/jkfarland-bot/LocalModel). LocalModel's `hasProd_one_add_sq` (`∏_{q ≥ 3} (1 + q⁻²) = 12/π²`) is the reciprocal of `Π₁`; here `Π₁` appears as a mean of phases.

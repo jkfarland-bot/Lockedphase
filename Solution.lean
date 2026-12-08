@@ -147,4 +147,17 @@ theorem pinConst_eq :
     Real.cos (arctan (1 / 2)) ^ 2 * Pi 1 = π ^ 2 / 15 ∧ Real.cos (arctan (1 / 2)) ^ 2 = 4 / 5 := by
   apply pinConst_eq'
 
+/-- **Twelve steps are not enough.** If at most `12` odd primes move the phase, then
+`-arctan(1/2) - ∑_{q ∈ S} arctan(1/q) > -π/2`. -/
+theorem twelve_steps_short (S : Finset ℕ) (hS : ∀ q ∈ S, q.Prime ∧ q ≠ 2) (hc : S.card ≤ 12) :
+    -(π / 2) < -arctan (1 / 2) - ∑ q ∈ S, arctan (1 / (q : ℝ)) := by
+  apply twelve_steps_short' <;> assumption
+
+/-- **Thirteen steps cross.** The thirteen smallest odd primes, all moving the phase down, give
+`-arctan(1/2) - ∑_{q ≤ 43} arctan(1/q) < -π/2`. -/
+theorem thirteen_steps_cross :
+    (firstThirteen.card = 13 ∧ ∀ q ∈ firstThirteen, q.Prime ∧ q ≠ 2) ∧
+      -arctan (1 / 2) - ∑ q ∈ firstThirteen, arctan (1 / (q : ℝ)) < -(π / 2) := by
+  apply thirteen_steps_cross'
+
 end LockedPhase
