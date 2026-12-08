@@ -1,0 +1,194 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# The locked phase of a pinned quartic L-value: statements
+
+Statement surface for the Palomar registry. The definitions are copied verbatim from
+`LockedPhase/Defs.lean`. Each theorem is stated with `sorry`; `Solution.lean` proves it with the
+same name and type.
+-/
+
+open Real Filter Topology
+open Complex (I)
+
+noncomputable section
+
+namespace LockedPhase
+
+/-- The fourth roots of unity, indexed by `Fin 4`: `k ↦ i^k`. -/
+def mu4 (k : Fin 4) : ℂ := I ^ (k : ℕ)
+
+/-- The squared phase `w / conj w` of the Euler factor `w = (1 - z/q)⁻¹`. -/
+def R (q : ℝ) (z : ℂ) : ℂ := (1 - (starRingEnd ℂ) z / q) / (1 - z / q)
+
+/-- The mean over `μ₄` of a function of `z`. -/
+def avg4 (F : ℂ → ℂ) : ℂ := (1 / 4) * ∑ k : Fin 4, F (mu4 k)
+
+/-- The model sum `∑_q z_q w_q` at the choice `x : T → Fin 4` of fourth roots of unity. -/
+def modelSum {T : Type*} [Fintype T] (w : T → ℝ) (x : T → Fin 4) : ℂ :=
+  ∑ q, mu4 (x q) * w q
+
+/-- The model mean of `∏_{q ∈ T} R_q(z_q)^m` over independent uniform `z_q ∈ μ₄`, where
+`R_q = R (r q)`. -/
+def phaseMean {T : Type*} [Fintype T] [DecidableEq T] (r : T → ℝ) (m : ℕ) : ℂ :=
+  (1 / 4 : ℂ) ^ Fintype.card T * ∑ x : T → Fin 4, ∏ q, R (r q) (mu4 (x q)) ^ m
+
+/-- The prime `2`. -/
+def two : Nat.Primes := ⟨2, Nat.prime_two⟩
+
+/-- The odd primes. -/
+abbrev OddPrime := {q : Nat.Primes // q ∉ ({two} : Finset Nat.Primes)}
+
+/-- The angle `a_q = arctan(1/q)` at an odd prime. -/
+def ang (q : OddPrime) : ℝ := arctan (1 / ((q.1 : ℕ) : ℝ))
+
+/-- `Π_m = ∏_{q odd} cos²(m arctan(1/q))`. -/
+def Pi (m : ℕ) : ℝ := ∏' q : OddPrime, Real.cos (m * ang q) ^ 2
+
+/-- The model mean of `∏_{q ∈ S} R_q(z_q)^m` over a finite set `S` of odd primes. -/
+def phaseMeanS (S : Finset OddPrime) (m : ℕ) : ℂ :=
+  phaseMean (fun q : S => ((q.1.1 : ℕ) : ℝ)) m
+
+/-- The locking constant `Π₁ · i e^{-2i arctan(1/2)}`. -/
+def lockConst : ℂ := (Pi 1 : ℂ) * (I * ((3 - 4 * I) / 5))
+
+/-- The log moment generating function of either coordinate of `∑_q z_q/q`, `z_q ∈ μ₄`. -/
+def Lambda4 (t : ℝ) : ℝ := ∑' q : OddPrime, Real.log (Real.cosh (t / (2 * ((q.1 : ℕ) : ℝ))) ^ 2)
+
+/-- The log moment generating function of the real model `∑_q ε_q/q`, `ε_q = ±1`. -/
+def Lambda2 (t : ℝ) : ℝ := ∑' q : OddPrime, Real.log (Real.cosh (t / ((q.1 : ℕ) : ℝ)))
+
+
+theorem R_eq_div_conj (q : ℝ) (z : ℂ) :
+    R q z = (1 - z / q)⁻¹ / (starRingEnd ℂ) ((1 - z / q)⁻¹) := by
+  sorry
+
+/-- `(1 + i x)/(1 - i x) = e^{2 i arctan x}`. -/
+theorem phase_eq_exp (x : ℝ) :
+    (1 + I * x) / (1 - I * x) = Complex.exp (2 * arctan x * I) := by
+  sorry
+
+/-- The factor at `2`: `(3 - 4i)/5 = e^{-2i arctan(1/2)}`. -/
+theorem factor_at_two : ((3 - 4 * I) / 5 : ℂ) = Complex.exp (-(2 * arctan (1 / 2)) * I) := by
+  sorry
+
+/-- The centre of the locked phase: `arctan(3/4) = π/2 - 2 arctan(1/2)`. -/
+theorem centre_eq : arctan (3 / 4) = π / 2 - 2 * arctan (1 / 2) := by
+  sorry
+
+/-- `e^{i arctan(3/4)} = (4 + 3i)/5 = i (3 - 4i)/5`. -/
+theorem exp_centre :
+    Complex.exp (arctan (3 / 4) * I) = (4 + 3 * I) / 5 ∧ ((4 + 3 * I) / 5 : ℂ) = I * ((3 - 4 * I) / 5) := by
+  sorry
+
+/-- **Per-prime means.** For `q > 1` and every `m`, the mean of `R_q^m` over `μ₄` is
+`cos²(m arctan(1/q))`. -/
+theorem R_mean_pow {q : ℝ} (hq : 1 < q) (m : ℕ) :
+    avg4 (fun z => R q z ^ m) = ((Real.cos (m * arctan (1 / q))) ^ 2 : ℝ) := by
+  sorry
+
+/-- The mean of `R_q` over `μ₄` is `q²/(q² + 1)`. -/
+theorem R_mean {q : ℝ} (hq : 1 < q) : avg4 (fun z => R q z) = ((q ^ 2 / (q ^ 2 + 1) : ℝ) : ℂ) := by
+  sorry
+
+/-- At `z = 1` the Euler factor is the real number `(1 - 1/q)⁻¹`. -/
+theorem axis_real_one (q : ℝ) : (1 - 1 / (q : ℂ))⁻¹ = (((1 - 1 / q)⁻¹ : ℝ) : ℂ) := by
+  sorry
+
+/-- At `z = -1` the Euler factor is the real number `(1 + 1/q)⁻¹`. -/
+theorem axis_real_neg_one (q : ℝ) : (1 - (-1) / (q : ℂ))⁻¹ = (((1 + 1 / q)⁻¹ : ℝ) : ℂ) := by
+  sorry
+
+/-- At `z = εi` (`ε = ±1`) the Euler factor is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`. -/
+theorem axis_imag (q : ℝ) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
+    (1 - ε * I / (q : ℂ))⁻¹ =
+      (((√(1 + (1 / q) ^ 2))⁻¹ : ℝ) : ℂ) * Complex.exp ((ε * arctan (1 / q) : ℝ) * I) := by
+  sorry
+
+/-- **The rotation' principle.** Over independent uniform `z_q ∈ μ₄`, the law of `∑_q z_q w_q` is
+invariant under multiplication by `i`: for every test function `F`, the sums of `F(i S)` and of
+`F(S)` over all choices agree. -/
+theorem rotation {T : Type*} [Fintype T] [DecidableEq T] {β : Type*} [AddCommMonoid β]
+    (w : T → ℝ) (F : ℂ → β) :
+    ∑ x : T → Fin 4, F (I * modelSum w x) = ∑ x : T → Fin 4, F (modelSum w x) := by
+  sorry
+
+/-- The real and imaginary parts of the model sum have the same law. -/
+theorem rotation_re_im {T : Type*} [Fintype T] [DecidableEq T] {β : Type*} [AddCommMonoid β]
+    (w : T → ℝ) (G : ℝ → β) :
+    ∑ x : T → Fin 4, G (modelSum w x).re = ∑ x : T → Fin 4, G (modelSum w x).im := by
+  sorry
+
+/-- The law of the real part of the model sum is symmetric. -/
+theorem rotation_symm {T : Type*} [Fintype T] [DecidableEq T] {β : Type*} [AddCommMonoid β]
+    (w : T → ℝ) (G : ℝ → β) :
+    ∑ x : T → Fin 4, G (-(modelSum w x).re) = ∑ x : T → Fin 4, G (modelSum w x).re := by
+  sorry
+
+/-- **Independence.** The model mean factors: it is `∏_q cos²(m arctan(1/r_q))`. -/
+theorem phaseMean_eq {T : Type*} [Fintype T] [DecidableEq T] (r : T → ℝ) (hr : ∀ q, 1 < r q)
+    (m : ℕ) :
+    phaseMean r m = ((∏ q, Real.cos (m * arctan (1 / r q)) ^ 2 : ℝ) : ℂ) := by
+  sorry
+
+/-- **The local moment generating function.** `E_{z ∈ μ₄} e^{t Re z / q} = cosh²(t/(2q))`. -/
+theorem mgf_local (t q : ℝ) :
+    (1 / 4 : ℝ) * ∑ k : Fin 4, Real.exp (t * (mu4 k).re / q) = Real.cosh (t / (2 * q)) ^ 2 := by
+  sorry
+
+/-- **The squared real rate.** `Λ₄(t) = 2 Λ₂(t/2)`. -/
+theorem Lambda4_eq (t : ℝ) : Lambda4 t = 2 * Lambda2 (t / 2) := by
+  sorry
+
+/-- `∏_{q odd} (1 + q⁻²)⁻¹ = π²/12`, in the form `∏_{q odd} cos²(arctan(1/q))`. -/
+theorem hasProd_Pi_one : HasProd (fun q : OddPrime => Real.cos (ang q) ^ 2) (π ^ 2 / 12) := by
+  sorry
+
+/-- `∏_{q odd} ((1 - q⁻²)/(1 + q⁻²))² = 4/9`, in the form `∏_{q odd} cos²(2 arctan(1/q))`. -/
+theorem hasProd_Pi_two :
+    HasProd (fun q : OddPrime => Real.cos (2 * ang q) ^ 2) (4 / 9) := by
+  sorry
+
+theorem Pi_one : Pi 1 = π ^ 2 / 12 := by
+  sorry
+
+theorem Pi_two : Pi 2 = 4 / 9 := by
+  sorry
+
+/-- **`(q + i)/(q - i)` is not a root of unity** for an integer `q ≥ 2`. Its trace
+`z + z⁻¹ = 2(q² - 1)/(q² + 1)` lies strictly between `1` and `2`, so it is not an integer, while
+the trace of a root of unity is an algebraic integer. -/
+theorem not_rootOfUnity (q : ℤ) (hq : 2 ≤ q) {n : ℕ} (hn : 0 < n) :
+    (((q : ℂ) + I) / ((q : ℂ) - I)) ^ n ≠ 1 := by
+  sorry
+
+/-- `cos(m arctan(1/q)) ≠ 0` for every integer `q ≥ 2` and every `m`. -/
+theorem cos_ne_zero (q : ℤ) (hq : 2 ≤ q) (m : ℕ) : Real.cos (m * arctan (1 / (q : ℝ))) ≠ 0 := by
+  sorry
+
+/-- **`Π_m > 0` for every `m`.** -/
+theorem Pi_pos (m : ℕ) : 0 < Pi m := by
+  sorry
+
+/-- **The model mean of `e^{2imΘ}` (without the factor at `2`) tends to `Π_m`.** -/
+theorem tendsto_phaseMean (m : ℕ) :
+    Tendsto (fun S : Finset OddPrime => phaseMeanS S m) atTop (𝓝 (Pi m : ℂ)) := by
+  sorry
+
+/-- **The locking constant** is `(π²/12)(4 + 3i)/5 = Π₁ e^{i arctan(3/4)}`. -/
+theorem lockConst_eq :
+    lockConst = ((π ^ 2 / 12 : ℝ) : ℂ) * ((4 + 3 * I) / 5) ∧
+      lockConst = (Pi 1 : ℂ) * Complex.exp (arctan (3 / 4) * I) := by
+  sorry
+
+/-- **The pinning constant.** `(4/5) ∏_{q odd} (1 + q⁻²)⁻¹ = π²/15`, where `4/5` is the factor
+`(1 + 2⁻²)⁻¹ = cos²(arctan(1/2))` at `2`. -/
+theorem pinConst_eq :
+    Real.cos (arctan (1 / 2)) ^ 2 * Pi 1 = π ^ 2 / 15 ∧ Real.cos (arctan (1 / 2)) ^ 2 = 4 / 5 := by
+  sorry
+
+end LockedPhase

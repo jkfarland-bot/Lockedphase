@@ -1,0 +1,150 @@
+module
+
+public import LockedPhase
+
+public section
+
+/-! Each theorem below has exactly the statement of its counterpart in `Challenge.lean` and is
+proved from the development. -/
+
+open Real Filter Topology
+open Complex (I)
+
+noncomputable section
+
+namespace LockedPhase
+
+theorem R_eq_div_conj (q : ℝ) (z : ℂ) :
+    R q z = (1 - z / q)⁻¹ / (starRingEnd ℂ) ((1 - z / q)⁻¹) := by
+  apply R_eq_div_conj'
+
+/-- `(1 + i x)/(1 - i x) = e^{2 i arctan x}`. -/
+theorem phase_eq_exp (x : ℝ) :
+    (1 + I * x) / (1 - I * x) = Complex.exp (2 * arctan x * I) := by
+  apply phase_eq_exp'
+
+/-- The factor at `2`: `(3 - 4i)/5 = e^{-2i arctan(1/2)}`. -/
+theorem factor_at_two : ((3 - 4 * I) / 5 : ℂ) = Complex.exp (-(2 * arctan (1 / 2)) * I) := by
+  apply factor_at_two'
+
+/-- The centre of the locked phase: `arctan(3/4) = π/2 - 2 arctan(1/2)`. -/
+theorem centre_eq : arctan (3 / 4) = π / 2 - 2 * arctan (1 / 2) := by
+  apply centre_eq'
+
+/-- `e^{i arctan(3/4)} = (4 + 3i)/5 = i (3 - 4i)/5`. -/
+theorem exp_centre :
+    Complex.exp (arctan (3 / 4) * I) = (4 + 3 * I) / 5 ∧ ((4 + 3 * I) / 5 : ℂ) = I * ((3 - 4 * I) / 5) := by
+  apply exp_centre'
+
+/-- **Per-prime means.** For `q > 1` and every `m`, the mean of `R_q^m` over `μ₄` is
+`cos²(m arctan(1/q))`. -/
+theorem R_mean_pow {q : ℝ} (hq : 1 < q) (m : ℕ) :
+    avg4 (fun z => R q z ^ m) = ((Real.cos (m * arctan (1 / q))) ^ 2 : ℝ) := by
+  apply R_mean_pow'
+  assumption
+
+/-- The mean of `R_q` over `μ₄` is `q²/(q² + 1)`. -/
+theorem R_mean {q : ℝ} (hq : 1 < q) : avg4 (fun z => R q z) = ((q ^ 2 / (q ^ 2 + 1) : ℝ) : ℂ) := by
+  apply R_mean'
+  assumption
+
+/-- At `z = 1` the Euler factor is the real number `(1 - 1/q)⁻¹`. -/
+theorem axis_real_one (q : ℝ) : (1 - 1 / (q : ℂ))⁻¹ = (((1 - 1 / q)⁻¹ : ℝ) : ℂ) := by
+  apply axis_real_one'
+
+/-- At `z = -1` the Euler factor is the real number `(1 + 1/q)⁻¹`. -/
+theorem axis_real_neg_one (q : ℝ) : (1 - (-1) / (q : ℂ))⁻¹ = (((1 + 1 / q)⁻¹ : ℝ) : ℂ) := by
+  apply axis_real_neg_one'
+
+/-- At `z = εi` (`ε = ±1`) the Euler factor is `(1 + q⁻²)^{-1/2} e^{iε arctan(1/q)}`. -/
+theorem axis_imag (q : ℝ) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) :
+    (1 - ε * I / (q : ℂ))⁻¹ =
+      (((√(1 + (1 / q) ^ 2))⁻¹ : ℝ) : ℂ) * Complex.exp ((ε * arctan (1 / q) : ℝ) * I) := by
+  apply axis_imag'
+  assumption
+
+/-- **The rotation' principle.** Over independent uniform `z_q ∈ μ₄`, the law of `∑_q z_q w_q` is
+invariant under multiplication by `i`: for every test function `F`, the sums of `F(i S)` and of
+`F(S)` over all choices agree. -/
+theorem rotation {T : Type*} [Fintype T] [DecidableEq T] {β : Type*} [AddCommMonoid β]
+    (w : T → ℝ) (F : ℂ → β) :
+    ∑ x : T → Fin 4, F (I * modelSum w x) = ∑ x : T → Fin 4, F (modelSum w x) := by
+  apply rotation'
+
+/-- The real and imaginary parts of the model sum have the same law. -/
+theorem rotation_re_im {T : Type*} [Fintype T] [DecidableEq T] {β : Type*} [AddCommMonoid β]
+    (w : T → ℝ) (G : ℝ → β) :
+    ∑ x : T → Fin 4, G (modelSum w x).re = ∑ x : T → Fin 4, G (modelSum w x).im := by
+  apply rotation_re_im'
+
+/-- The law of the real part of the model sum is symmetric. -/
+theorem rotation_symm {T : Type*} [Fintype T] [DecidableEq T] {β : Type*} [AddCommMonoid β]
+    (w : T → ℝ) (G : ℝ → β) :
+    ∑ x : T → Fin 4, G (-(modelSum w x).re) = ∑ x : T → Fin 4, G (modelSum w x).re := by
+  apply rotation_symm'
+
+/-- **Independence.** The model mean factors: it is `∏_q cos²(m arctan(1/r_q))`. -/
+theorem phaseMean_eq {T : Type*} [Fintype T] [DecidableEq T] (r : T → ℝ) (hr : ∀ q, 1 < r q)
+    (m : ℕ) :
+    phaseMean r m = ((∏ q, Real.cos (m * arctan (1 / r q)) ^ 2 : ℝ) : ℂ) := by
+  apply phaseMean_eq'
+  assumption
+
+/-- **The local moment generating function.** `E_{z ∈ μ₄} e^{t Re z / q} = cosh²(t/(2q))`. -/
+theorem mgf_local (t q : ℝ) :
+    (1 / 4 : ℝ) * ∑ k : Fin 4, Real.exp (t * (mu4 k).re / q) = Real.cosh (t / (2 * q)) ^ 2 := by
+  apply mgf_local'
+
+/-- **The squared real rate.** `Λ₄(t) = 2 Λ₂(t/2)`. -/
+theorem Lambda4_eq (t : ℝ) : Lambda4 t = 2 * Lambda2 (t / 2) := by
+  apply Lambda4_eq'
+
+/-- `∏_{q odd} (1 + q⁻²)⁻¹ = π²/12`, in the form `∏_{q odd} cos²(arctan(1/q))`. -/
+theorem hasProd_Pi_one : HasProd (fun q : OddPrime => Real.cos (ang q) ^ 2) (π ^ 2 / 12) := by
+  apply hasProd_Pi_one'
+
+/-- `∏_{q odd} ((1 - q⁻²)/(1 + q⁻²))² = 4/9`, in the form `∏_{q odd} cos²(2 arctan(1/q))`. -/
+theorem hasProd_Pi_two :
+    HasProd (fun q : OddPrime => Real.cos (2 * ang q) ^ 2) (4 / 9) := by
+  apply hasProd_Pi_two'
+
+theorem Pi_one : Pi 1 = π ^ 2 / 12 := by
+  apply Pi_one'
+
+theorem Pi_two : Pi 2 = 4 / 9 := by
+  apply Pi_two'
+
+/-- **`(q + i)/(q - i)` is not a root of unity** for an integer `q ≥ 2`. Its trace
+`z + z⁻¹ = 2(q² - 1)/(q² + 1)` lies strictly between `1` and `2`, so it is not an integer, while
+the trace of a root of unity is an algebraic integer. -/
+theorem not_rootOfUnity (q : ℤ) (hq : 2 ≤ q) {n : ℕ} (hn : 0 < n) :
+    (((q : ℂ) + I) / ((q : ℂ) - I)) ^ n ≠ 1 := by
+  apply not_rootOfUnity' <;> assumption
+
+/-- `cos(m arctan(1/q)) ≠ 0` for every integer `q ≥ 2` and every `m`. -/
+theorem cos_ne_zero (q : ℤ) (hq : 2 ≤ q) (m : ℕ) : Real.cos (m * arctan (1 / (q : ℝ))) ≠ 0 := by
+  apply cos_ne_zero'
+  assumption
+
+/-- **`Π_m > 0` for every `m`.** -/
+theorem Pi_pos (m : ℕ) : 0 < Pi m := by
+  apply Pi_pos'
+
+/-- **The model mean of `e^{2imΘ}` (without the factor at `2`) tends to `Π_m`.** -/
+theorem tendsto_phaseMean (m : ℕ) :
+    Tendsto (fun S : Finset OddPrime => phaseMeanS S m) atTop (𝓝 (Pi m : ℂ)) := by
+  apply tendsto_phaseMean'
+
+/-- **The locking constant** is `(π²/12)(4 + 3i)/5 = Π₁ e^{i arctan(3/4)}`. -/
+theorem lockConst_eq :
+    lockConst = ((π ^ 2 / 12 : ℝ) : ℂ) * ((4 + 3 * I) / 5) ∧
+      lockConst = (Pi 1 : ℂ) * Complex.exp (arctan (3 / 4) * I) := by
+  apply lockConst_eq'
+
+/-- **The pinning constant.** `(4/5) ∏_{q odd} (1 + q⁻²)⁻¹ = π²/15`, where `4/5` is the factor
+`(1 + 2⁻²)⁻¹ = cos²(arctan(1/2))` at `2`. -/
+theorem pinConst_eq :
+    Real.cos (arctan (1 / 2)) ^ 2 * Pi 1 = π ^ 2 / 15 ∧ Real.cos (arctan (1 / 2)) ^ 2 = 4 / 5 := by
+  apply pinConst_eq'
+
+end LockedPhase

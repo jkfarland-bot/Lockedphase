@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LockedPhase.R_eq_div_conj",
+    "LockedPhase.phase_eq_exp",
+    "LockedPhase.factor_at_two",
+    "LockedPhase.centre_eq",
+    "LockedPhase.exp_centre",
+    "LockedPhase.R_mean_pow",
+    "LockedPhase.R_mean",
+    "LockedPhase.axis_real_one",
+    "LockedPhase.axis_real_neg_one",
+    "LockedPhase.axis_imag",
+    "LockedPhase.rotation",
+    "LockedPhase.rotation_re_im",
+    "LockedPhase.rotation_symm",
+    "LockedPhase.phaseMean_eq",
+    "LockedPhase.mgf_local",
+    "LockedPhase.Lambda4_eq",
+    "LockedPhase.hasProd_Pi_one",
+    "LockedPhase.hasProd_Pi_two",
+    "LockedPhase.Pi_one",
+    "LockedPhase.Pi_two",
+    "LockedPhase.not_rootOfUnity",
+    "LockedPhase.cos_ne_zero",
+    "LockedPhase.Pi_pos",
+    "LockedPhase.tendsto_phaseMean",
+    "LockedPhase.lockConst_eq",
+    "LockedPhase.pinConst_eq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
