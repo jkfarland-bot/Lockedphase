@@ -93,12 +93,16 @@ review:
     the 35 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/lockedphase_check.py checks the statements
-    on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 every statement
-    of the Challenge file was compared with the companion paper, the README, this file and the numerics by an independent
-    reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in writing the development; its report
-    is review/challenge_review_2026-12-08.md. It found no mismatch between the Lean statements and the paper; the
-    changes it required, in the paper, the README, this file and the numerics, were made before submission. This
-    is an AI review: no external human referee has reviewed the paper or the formalization.'
+    on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 the 28 statements
+    of the Challenge file as it then stood were compared with the companion paper, the README, this file and the
+    numerics by an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in writing
+    the development; its report is review/challenge_review_2026-12-08.md. It found no mismatch between the Lean
+    statements and the paper; the changes it required, in the paper, the README, this file and the numerics, were
+    made before submission. The seven statements added in response to the review (one_add_I_mul_eq, R_two_neg_I,
+    hasProd_Pi, hasProd_one_add_inv_sq, hasProd_ratio_sq, summable_Lambda2, summable_Lambda4) give results that
+    the review found stated in the paper without a Lean counterpart; they were checked against the paper by the
+    author''s assistant, not by an independent reviewer. This is an AI review: no external human referee has reviewed
+    the paper or the formalization.'
 alignment:
   namespace: LockedPhase
   statements:
