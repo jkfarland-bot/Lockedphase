@@ -68,7 +68,7 @@ lemma xP_sq_eq (n : ℕ) : xP n ^ 2 = 1 / rP n ^ 2 := by simp [xP]
 signed series `∑_{n > N₀} wM n ε(ω n)` up to `3 T N₀`. -/
 lemma ae_pin_bound (N₀ : ℕ) :
     ∀ᵐ ω ∂P, (∀ n ≤ N₀, ω n = 1) →
-      |Y fM ω - ∑' n, lamS n - Y (fSign (fun n => if N₀ < n then wM n else 0)) ω| ≤
+      |Y fM ω - ∑' n, lamS n - Y (fSign flipR (fun n => if N₀ < n then wM n else 0)) ω| ≤
         3 * Tl rP N₀ := by
   set c : ℕ → ℝ := fun n => if N₀ < n then wM n else 0
   have hc : Summable (fun n => c n ^ 2) := by
@@ -80,22 +80,22 @@ lemma ae_pin_bound (N₀ : ℕ) :
         _ = 16 * xP n ^ 2 := by ring
     · simp; positivity
   filter_upwards [tendsto_Y fM fM_mean summable_fM_sq,
-    tendsto_Y (fSign c) (fSign_mean c) (summable_fSign_sq hc)] with ω h1 h2 hpin
+    tendsto_Y (fSign flipR c) (fSign_mean flipR c) (summable_fSign_sq flipR hc)] with ω h1 h2 hpin
   have hlam : Tendsto (fun M => ∑ n ∈ Finset.range (M + 1), lamS n) atTop (𝓝 (∑' n, lamS n)) :=
     summable_lamS.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
   have hlim := (h1.sub hlam).sub h2
-  have hU : ∀ M, |S fM M ω - ∑ n ∈ Finset.range (M + 1), lamS n - S (fSign c) M ω| ≤
+  have hU : ∀ M, |S fM M ω - ∑ n ∈ Finset.range (M + 1), lamS n - S (fSign flipR c) M ω| ≤
       3 * Tl rP N₀ := by
     intro M
-    have hterm : ∀ n, fM n (ω n) - lamS n - fSign c n (ω n) =
+    have hterm : ∀ n, fM n (ω n) - lamS n - fSign flipR c n (ω n) =
         if N₀ < n then uM n * rho (ω n) else 0 := by
       intro n
       by_cases hn : N₀ < n
-      · simp only [c, fSign, hn, ↓reduceIte, lamS, fM]
+      · simp only [c, fSign, flipR, hn, ↓reduceIte, lamS, fM]
         have := ell_sub n (ω n); linarith
       · have : ω n = 1 := hpin n (by omega)
         simp [c, fSign, hn, lamS, this]
-    have e : S fM M ω - ∑ n ∈ Finset.range (M + 1), lamS n - S (fSign c) M ω =
+    have e : S fM M ω - ∑ n ∈ Finset.range (M + 1), lamS n - S (fSign flipR c) M ω =
         ∑ n ∈ Finset.range (M + 1), (if N₀ < n then uM n * rho (ω n) else 0) := by
       simp only [S, X]
       rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
@@ -175,13 +175,13 @@ theorem deep_pin_logL2 {ε : ℝ} (hε : 0 < ε) :
   filter_upwards [hpins.eventually (gt_mem_nhds (by linarith : (0 : ℝ) < a / 2))] with V hV
   set B := {ω | V ≤ Y fArg ω}
   have hB : MeasurableSet B := measurable_Y fArg measurableSet_Ici
-  have hinv : ∀ n ω, flipAt n ω ∈ B ↔ ω ∈ B := fun n ω => by
+  have hinv : ∀ n ω, flipAt flipR n ω ∈ B ↔ ω ∈ B := fun n ω => by
     simp only [B, Set.mem_ofPred_eq, Y_fArg_flipAt]
   have hPB : 0 < (P B).toReal := growth_fArg.measure_pos V
   -- the inclusion
   have hsub : {ω | V ≤ Y fArg ω ∧ ε < |logL2 ω - logL2i|} ≤ᵐ[P]
       ((⋃ n ∈ Finset.range (N₀ + 1), {ω | V ≤ Y fArg ω ∧ ω n ≠ 1}) ∪
-        (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign c) ω|}) : Set (ℕ → Fin 4)) := by
+        (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign flipR c) ω|}) : Set (ℕ → Fin 4)) := by
     filter_upwards [ae_pin_bound N₀] with ω hω hmem
     obtain ⟨h1, h2⟩ := hmem
     by_cases hpin : ∀ n ≤ N₀, ω n = 1
@@ -190,10 +190,10 @@ theorem deep_pin_logL2 {ε : ℝ} (hε : 0 < ε) :
       have h3 := hω hpin
       rw [logL2_sub] at h2
       simp only [Set.mem_ofPred_eq]
-      have := abs_sub_abs_le_abs_sub (Y fM ω - ∑' n, lamS n) (Y (fSign c) ω)
-      have h4 : |Y fM ω - ∑' n, lamS n - Y (fSign c) ω| ≤ ε / 3 := h3.trans hN1
+      have := abs_sub_abs_le_abs_sub (Y fM ω - ∑' n, lamS n) (Y (fSign flipR c) ω)
+      have h4 : |Y fM ω - ∑' n, lamS n - Y (fSign flipR c) ω| ≤ ε / 3 := h3.trans hN1
       have := abs_sub_abs_le_abs_sub (Y fM ω - ∑' n, lamS n)
-        (Y fM ω - ∑' n, lamS n - Y (fSign c) ω)
+        (Y fM ω - ∑' n, lamS n - Y (fSign flipR c) ω)
       simp only [sub_sub_cancel] at this
       linarith
     · left
@@ -208,27 +208,27 @@ theorem deep_pin_logL2 {ε : ℝ} (hε : 0 < ε) :
     measure_biUnion_finset_le _ _
   have hreal : (P {ω | V ≤ Y fArg ω ∧ ε < |logL2 ω - logL2i|}).toReal ≤
       ∑ n ∈ Finset.range (N₀ + 1), (P {ω | V ≤ Y fArg ω ∧ ω n ≠ 1}).toReal +
-        (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign c) ω|})).toReal := by
+        (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign flipR c) ω|})).toReal := by
     have := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr
       ⟨ENNReal.sum_ne_top.mpr (fun n _ => measure_ne_top _ _), measure_ne_top _ _⟩)
       (hU.trans (add_le_add_left hbi _))
     rw [ENNReal.toReal_add (ENNReal.sum_ne_top.mpr (fun n _ => measure_ne_top _ _))
       (measure_ne_top _ _), ENNReal.toReal_sum (fun n _ => measure_ne_top _ _)] at this
     exact this
-  have hcheb := measure_inter_abs_Y_sign_ge c hc hB hinv hε3
-  have hcheb' : (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign c) ω|})).toReal / (P B).toReal ≤
+  have hcheb := measure_inter_abs_Y_sign_ge flipR c hc hB hinv hε3
+  have hcheb' : (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign flipR c) ω|})).toReal / (P B).toReal ≤
       16 * Tl rP N₀ / (2 * ε / 3) ^ 2 := by
     rw [div_le_div_iff₀ hPB (by positivity)]
-    calc (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign c) ω|})).toReal * (2 * ε / 3) ^ 2
+    calc (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign flipR c) ω|})).toReal * (2 * ε / 3) ^ 2
         ≤ (P B).toReal * ∑' n, c n ^ 2 := by linarith
       _ ≤ (P B).toReal * (16 * Tl rP N₀) := mul_le_mul_of_nonneg_left hsumc hPB.le
       _ = 16 * Tl rP N₀ * (P B).toReal := by ring
   calc (P {ω | V ≤ Y fArg ω ∧ ε < |logL2 ω - logL2i|}).toReal / (P B).toReal
       ≤ (∑ n ∈ Finset.range (N₀ + 1), (P {ω | V ≤ Y fArg ω ∧ ω n ≠ 1}).toReal +
-          (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign c) ω|})).toReal) / (P B).toReal :=
+          (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign flipR c) ω|})).toReal) / (P B).toReal :=
         div_le_div_of_nonneg_right hreal hPB.le
     _ = ∑ n ∈ Finset.range (N₀ + 1), (P {ω | V ≤ Y fArg ω ∧ ω n ≠ 1}).toReal / (P B).toReal +
-          (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign c) ω|})).toReal / (P B).toReal := by
+          (P (B ∩ {ω | 2 * ε / 3 ≤ |Y (fSign flipR c) ω|})).toReal / (P B).toReal := by
         rw [add_div, Finset.sum_div]
     _ < a / 2 + a / 2 := add_lt_add_of_lt_of_le hV (hcheb'.trans hN2.le)
     _ = a := by ring
