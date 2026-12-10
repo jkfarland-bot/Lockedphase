@@ -51,16 +51,19 @@ lemma summable_fM_sq : Summable (fun n => ∑ k, fM n k ^ 2) := by
     _ = 4 * 49 * xP n ^ 2 := by simp; ring
 
 /-- The model value of `log |L(1, χ̄)|²`. -/
-def logL2 (ω : ℕ → Fin 4) : ℝ := log (4 / 5) + ∑' n, mM n + Y fM ω
+def logL2 (ω : ℕ → Fin 4) : ℝ := log (((4 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) + ∑' n, mM n + Y fM ω
 
 /-- Its value when every `z_q = i`. -/
-def logL2i : ℝ := log (4 / 5) + ∑' n, ell n 1
+def logL2i : ℝ := log (((4 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) + ∑' n, -log (1 + xP n ^ 2)
+
+lemma logL2i_eq_ell : logL2i = log (((4 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) + ∑' n, ell n 1 := by
+  unfold logL2i; congr 2
 
 lemma logL2_sub (ω : ℕ → Fin 4) : logL2 ω - logL2i = Y fM ω - ∑' n, lamS n := by
   have : ∑' n, ell n 1 = ∑' n, mM n + ∑' n, lamS n := by
     rw [← summable_mM.tsum_add summable_lamS]
     congr 1; funext n; simp [lamS, fM]
-  simp only [logL2, logL2i, this]; ring
+  rw [logL2i_eq_ell]; simp only [logL2, this]; ring
 
 lemma xP_sq_eq (n : ℕ) : xP n ^ 2 = 1 / rP n ^ 2 := by simp [xP]
 

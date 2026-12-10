@@ -251,4 +251,116 @@ theorem summable_Lambda4 (t : ℝ) :
     Summable (fun q : OddPrime => Real.log (Real.cosh (t / (2 * ((q.1 : ℕ) : ℝ))) ^ 2)) := by
   sorry
 
+
+/-! ## The model as a probability space (version 1.1)
+
+The definitions of `LockedPhase/Prob/` used by the statements below, restated verbatim. -/
+
+section Model
+
+open MeasureTheory ProbabilityTheory
+
+/-- The uniform probability measure on `Fin 4`. -/
+def unif4 : Measure (Fin 4) := ((4 : ℕ) : ENNReal)⁻¹ • Measure.count
+
+instance instProbUnif4 : IsProbabilityMeasure unif4 := by
+  constructor
+  simp [unif4, Measure.count_univ]
+  rw [ENNReal.inv_mul_cancel] <;> norm_num
+
+/-- The model probability measure on `ℕ → Fin 4`. -/
+def P : Measure (ℕ → Fin 4) := Measure.infinitePi (fun _ => unif4)
+
+/-- The coordinate variable `f n (ω n)`. -/
+def X (f : ℕ → Fin 4 → ℝ) (n : ℕ) (ω : ℕ → Fin 4) : ℝ := f n (ω n)
+
+/-- The partial sum `∑_{n ≤ N} f n (ω n)`. -/
+def S (f : ℕ → Fin 4 → ℝ) (N : ℕ) (ω : ℕ → Fin 4) : ℝ := ∑ n ∈ Finset.range (N + 1), X f n ω
+
+/-- The limit of the model series (`0` where the partial sums diverge). -/
+def Y (f : ℕ → Fin 4 → ℝ) (ω : ℕ → Fin 4) : ℝ := limUnder atTop (fun N => S f N ω)
+
+/-- The `n`-th odd prime: `oddP 0 = 3`, `oddP 1 = 5`, ... -/
+def oddP (n : ℕ) : ℕ := Nat.nth Nat.Prime (n + 1)
+
+/-- The scale `r n = oddP n` as a real number. -/
+def rP (n : ℕ) : ℝ := oddP n
+
+/-- `-s_q` at `z = i^k`: `0, a_q, 0, -a_q`. -/
+def fArg (n : ℕ) (k : Fin 4) : ℝ := (![0, 1, 0, -1] k : ℝ) * arctan (1 / rP n)
+
+/-- `x = 1 / q`. -/
+def xP (n : ℕ) : ℝ := 1 / rP n
+
+/-- The contribution of the odd prime `oddP n` to `log |L|²`, at `z = i^k`. -/
+def ell (n : ℕ) (k : Fin 4) : ℝ :=
+  ![-((2 : ℕ) : ℝ) * log (1 - xP n), -log (1 + xP n ^ 2), -((2 : ℕ) : ℝ) * log (1 + xP n),
+    -log (1 + xP n ^ 2)] k
+
+/-- The mean of `ell n`. -/
+def mM (n : ℕ) : ℝ := (1 / ((4 : ℕ) : ℝ)) * ∑ k, ell n k
+
+/-- The centred coordinate. -/
+def fM (n : ℕ) (k : Fin 4) : ℝ := ell n k - mM n
+
+/-- The model value of `log |L(1, χ̄)|²`. -/
+def logL2 (ω : ℕ → Fin 4) : ℝ := log (((4 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) + ∑' n, mM n + Y fM ω
+
+/-- Its value when every `z_q = i`. -/
+def logL2i : ℝ := log (((4 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) + ∑' n, -log (1 + xP n ^ 2)
+
+/-- The model argument `Θ` of `L(1, χ̄)`. -/
+def thetaM (ω : ℕ → Fin 4) : ℝ := -arctan (1 / ((2 : ℕ) : ℝ)) - Y fArg ω
+
+/-- The model series for the argument and for `log |L|²` converge almost surely. -/
+theorem model_converges :
+    (∀ᵐ ω ∂P, ∃ c, Tendsto (fun N => S fArg N ω) atTop (𝓝 c)) ∧
+      (∀ᵐ ω ∂P, ∃ c, Tendsto (fun N => S fM N ω) atTop (𝓝 c)) := by
+  sorry
+
+/-- Every lower tail of the model argument has positive probability. -/
+theorem arg_tail_pos (V : ℝ) : 0 < (P {ω | V ≤ Y fArg ω}).toReal := by
+  sorry
+
+/-- **Corollary T′ for the argument.** `P(S ≤ -V - δ) / P(S ≤ -V) → 0` as `V → ∞`. -/
+theorem arg_tail_ratio_tendsto {δ : ℝ} (hδ : 0 < δ) :
+    Tendsto (fun V => (P {ω | V + δ ≤ Y fArg ω}).toReal / (P {ω | V ≤ Y fArg ω}).toReal) atTop
+      (𝓝 0) := by
+  sorry
+
+/-- **Pinning.** Given `S ≤ -V`, `z_q = i` at the odd prime `q = oddP n₀` with conditional
+probability tending to `1`. -/
+theorem arg_pin_tendsto (n₀ : ℕ) :
+    Tendsto (fun V => (P {ω | V ≤ Y fArg ω ∧ ω n₀ ≠ 1}).toReal / (P {ω | V ≤ Y fArg ω}).toReal)
+      atTop (𝓝 0) := by
+  sorry
+
+/-- The pinned value: `log(4/5) + ∑_q ℓ_q(i) = log(π²/15)`. -/
+theorem pinned_value : logL2i = log (π ^ 2 / 15) := by
+  sorry
+
+/-- **Theorem D(i).** Given `Θ ≤ -arctan(1/2) - V`, the model `log |L(1, χ̄)|²` converges in
+probability to `log(π²/15)` as `V → ∞`; that is, `h⁻/p → 1/30`. -/
+theorem deep_crossing_class_number {ε : ℝ} (hε : 0 < ε) :
+    Tendsto (fun V =>
+      (P {ω | thetaM ω ≤ -arctan (1 / 2) - V ∧ ε < |logL2 ω - log (π ^ 2 / 15)|}).toReal /
+      (P {ω | thetaM ω ≤ -arctan (1 / 2) - V}).toReal) atTop (𝓝 0) := by
+  sorry
+
+/-- **Theorem D(ii), large values.** Given `log |L(1, χ̄)|² ≥ T`, the model argument converges in
+probability to `-arctan(1/2)` as `T → ∞`. -/
+theorem large_L_phase {ε : ℝ} (hε : 0 < ε) :
+    Tendsto (fun T => (P {ω | T ≤ logL2 ω ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
+      (P {ω | T ≤ logL2 ω}).toReal) atTop (𝓝 0) := by
+  sorry
+
+/-- **Theorem D(ii), small values.** Given `log |L(1, χ̄)|² ≤ -T`, the model argument converges in
+probability to `-arctan(1/2)` as `T → ∞`. -/
+theorem small_L_phase {ε : ℝ} (hε : 0 < ε) :
+    Tendsto (fun T => (P {ω | logL2 ω ≤ -T ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
+      (P {ω | logL2 ω ≤ -T}).toReal) atTop (𝓝 0) := by
+  sorry
+
+end Model
+
 end LockedPhase

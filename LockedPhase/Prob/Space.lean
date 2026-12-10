@@ -19,9 +19,9 @@ noncomputable section
 namespace LockedPhase
 
 /-- The uniform probability measure on `Fin 4`. -/
-def unif4 : Measure (Fin 4) := (4 : ENNReal)⁻¹ • Measure.count
+def unif4 : Measure (Fin 4) := ((4 : ℕ) : ENNReal)⁻¹ • Measure.count
 
-instance : IsProbabilityMeasure unif4 := by
+instance instProbUnif4 : IsProbabilityMeasure unif4 := by
   constructor
   simp [unif4, Measure.count_univ]
   rw [ENNReal.inv_mul_cancel] <;> norm_num
@@ -29,7 +29,7 @@ instance : IsProbabilityMeasure unif4 := by
 /-- The model probability measure on `ℕ → Fin 4`. -/
 def P : Measure (ℕ → Fin 4) := Measure.infinitePi (fun _ => unif4)
 
-instance : IsProbabilityMeasure P := by unfold P; infer_instance
+instance instProbP : IsProbabilityMeasure P := by unfold P; infer_instance
 
 /-- The coordinate variable `f n (ω n)`. -/
 def X (f : ℕ → Fin 4 → ℝ) (n : ℕ) (ω : ℕ → Fin 4) : ℝ := f n (ω n)

@@ -31,10 +31,11 @@ lemma xP_le (n : ℕ) : xP n ≤ 1 / 3 := by
 
 /-- The contribution of the odd prime `oddP n` to `log |L|²`, at `z = i^k`. -/
 def ell (n : ℕ) (k : Fin 4) : ℝ :=
-  ![-2 * log (1 - xP n), -log (1 + xP n ^ 2), -2 * log (1 + xP n), -log (1 + xP n ^ 2)] k
+  ![-((2 : ℕ) : ℝ) * log (1 - xP n), -log (1 + xP n ^ 2), -((2 : ℕ) : ℝ) * log (1 + xP n),
+    -log (1 + xP n ^ 2)] k
 
 /-- The mean of `ell n`. -/
-def mM (n : ℕ) : ℝ := (1 / 4) * ∑ k, ell n k
+def mM (n : ℕ) : ℝ := (1 / ((4 : ℕ) : ℝ)) * ∑ k, ell n k
 
 /-- The centred coordinate. -/
 def fM (n : ℕ) (k : Fin 4) : ℝ := ell n k - mM n

@@ -21,7 +21,7 @@ noncomputable section
 namespace LockedPhase
 
 /-- The model argument `Θ` of `L(1, χ̄)`. -/
-def thetaM (ω : ℕ → Fin 4) : ℝ := -arctan (1 / 2) - Y fArg ω
+def thetaM (ω : ℕ → Fin 4) : ℝ := -arctan (1 / ((2 : ℕ) : ℝ)) - Y fArg ω
 
 /-- **Theorem D(i).** Given `Θ ≤ -arctan(1/2) - V`, `log |L(1, χ̄)|²` converges in probability to
 `log(π²/15)` as `V → ∞`, that is `h⁻/p → 1/30`. -/
@@ -30,10 +30,10 @@ theorem deep_crossing_pins_class_number' {ε : ℝ} (hε : 0 < ε) :
       (P {ω | thetaM ω ≤ -arctan (1 / 2) - V ∧ ε < |logL2 ω - log (π ^ 2 / 15)|}).toReal /
       (P {ω | thetaM ω ≤ -arctan (1 / 2) - V}).toReal) atTop (𝓝 0) := by
   have h : ∀ V, {ω | thetaM ω ≤ -arctan (1 / 2) - V} = {ω | V ≤ Y fArg ω} := fun V => by
-    ext ω; simp only [thetaM, Set.mem_ofPred_eq]; constructor <;> intro h <;> linarith
+    ext ω; simp only [thetaM, Set.mem_ofPred_eq, Nat.cast_ofNat]; constructor <;> intro h <;> linarith
   have h' : ∀ V, {ω | thetaM ω ≤ -arctan (1 / 2) - V ∧ ε < |logL2 ω - log (π ^ 2 / 15)|} =
       {ω | V ≤ Y fArg ω ∧ ε < |logL2 ω - log (π ^ 2 / 15)|} := fun V => by
-    ext ω; simp only [thetaM, Set.mem_ofPred_eq]
+    ext ω; simp only [thetaM, Set.mem_ofPred_eq, Nat.cast_ofNat]
     constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨by linarith, h2⟩
   simp_rw [h, h']
   exact deep_crossing_pins_class_number hε
@@ -62,7 +62,8 @@ def cL : ℝ := log (4 / 5) + ∑' n, mM n
 lemma logL2_eq (ω : ℕ → Fin 4) : logL2 ω = cL + Y fM ω := by simp [logL2, cL]
 
 lemma thetaM_add (ω : ℕ → Fin 4) : |thetaM ω + arctan (1 / 2)| = |Y fArg ω| := by
-  rw [thetaM, show -arctan (1 / 2) - Y fArg ω + arctan (1 / 2) = -Y fArg ω by ring, abs_neg]
+  rw [thetaM, show -arctan (1 / ((2 : ℕ) : ℝ)) - Y fArg ω + arctan (1 / 2) = -Y fArg ω by
+    push_cast; ring, abs_neg]
 
 /-- **Theorem D(ii), large values.** Given `log |L(1, χ̄)|² ≥ T`, the argument `Θ` converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/

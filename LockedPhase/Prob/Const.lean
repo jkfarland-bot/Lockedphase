@@ -58,7 +58,7 @@ lemma tsum_ell_one : ∑' n, ell n 1 = log (π ^ 2 / 12) := by
 
 /-- The pinned value of `log |L|²` is `log(π²/15)`. -/
 theorem logL2i_eq : logL2i = log (π ^ 2 / 15) := by
-  rw [logL2i, tsum_ell_one, ← Real.log_mul (by norm_num) (by positivity)]
+  rw [logL2i_eq_ell, tsum_ell_one, ← Real.log_mul (by norm_num) (by positivity)]
   congr 1; ring
 
 /-- **Theorem D(i), in the model.** Given a deep lower crossing `S ≤ -V`, the model value of
