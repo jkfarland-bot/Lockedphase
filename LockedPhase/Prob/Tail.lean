@@ -102,12 +102,11 @@ lemma Hyp.sum_Ico_le_Tl {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (h : Hyp f
         exact (ite_eq_left_of_eq_true _ _ (eq_true hNn)).symm
     _ ≤ Tl r N := hs.sum_le_tsum _ (fun n _ => by split_ifs <;> positivity)
 
-/-- The product of the local moment generating functions, at `t = r N`. -/
-lemma Hyp.prod_mgf_le {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (h : Hyp f r) {N M : ℕ} (hNM : N ≤ M) :
-    ∏ n ∈ Finset.range (M + 1), (1 / 4) * ∑ k, Real.exp (r N * f n k) ≤
-      Real.exp (r N * Acc f N + r N ^ 2 * Tl r N) := by
-  set t := r N
-  have ht : 0 ≤ t := (h.pos N).le
+/-- The product of the local moment generating functions, at `0 ≤ t ≤ r N`. -/
+lemma Hyp.prod_mgf_le {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (h : Hyp f r) {N M : ℕ} (hNM : N ≤ M)
+    {t : ℝ} (ht : 0 ≤ t) (htr : t ≤ r N) :
+    ∏ n ∈ Finset.range (M + 1), (1 / 4) * ∑ k, Real.exp (t * f n k) ≤
+      Real.exp (t * Acc f N + t ^ 2 * Tl r N) := by
   rw [← Finset.prod_range_mul_prod_Ico _ (by omega : N + 1 ≤ M + 1), Real.exp_add]
   have hnn : ∀ n, 0 ≤ (1 / 4 : ℝ) * ∑ k, Real.exp (t * f n k) := fun n => by positivity
   apply mul_le_mul _ _ (Finset.prod_nonneg (fun n _ => hnn n)) (Real.exp_pos _).le
@@ -122,20 +121,20 @@ lemma Hyp.prod_mgf_le {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (h : Hyp f r
           have hNn : N < n := by simp at hn; omega
           apply mgf_local_le_sq (f n) (h.mean n) ht (h.bound n)
           rw [mul_one_div, div_le_one (h.pos n)]
-          exact (h.mono hNn).le
+          exact htr.trans (h.mono hNn).le
       _ = Real.exp (t ^ 2 * ∑ n ∈ Finset.Ico (N + 1) (M + 1), 1 / r n ^ 2) := by
           rw [← Real.exp_sum, Finset.mul_sum]
           congr 1; refine Finset.sum_congr rfl (fun n _ => ?_); ring
       _ ≤ Real.exp (t ^ 2 * Tl r N) :=
           Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (h.sum_Ico_le_Tl N M) (sq_nonneg t))
 
-/-- Chernoff's bound at `t = r N`. -/
-theorem Hyp.measure_ge_le {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (h : Hyp f r) (N : ℕ) (W : ℝ) :
-    P {ω | W ≤ Y f ω} ≤
-      ENNReal.ofReal (Real.exp (-(r N * W) + r N * Acc f N + r N ^ 2 * Tl r N)) := by
-  have := measure_ge_Y_le f h.mean h.summable_sq (h.pos N).le W
-    (Real.exp (r N * Acc f N + r N ^ 2 * Tl r N))
-    (eventually_atTop.mpr ⟨N, fun M hM => h.prod_mgf_le hM⟩)
+/-- Chernoff's bound at `0 ≤ t ≤ r N`. -/
+theorem Hyp.measure_ge_le {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (h : Hyp f r) (N : ℕ) {t : ℝ}
+    (ht : 0 ≤ t) (htr : t ≤ r N) (W : ℝ) :
+    P {ω | W ≤ Y f ω} ≤ ENNReal.ofReal (Real.exp (-(t * W) + t * Acc f N + t ^ 2 * Tl r N)) := by
+  have := measure_ge_Y_le f h.mean h.summable_sq ht W
+    (Real.exp (t * Acc f N + t ^ 2 * Tl r N))
+    (eventually_atTop.mpr ⟨N, fun M hM => h.prod_mgf_le hM ht htr⟩)
   rw [← Real.exp_add] at this
   convert this using 3; ring
 
