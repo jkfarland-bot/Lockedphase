@@ -61,7 +61,7 @@ theorem logL2i_eq : logL2i = log (π ^ 2 / 15) := by
   rw [logL2i_eq_ell, tsum_ell_one, ← Real.log_mul (by norm_num) (by positivity)]
   congr 1; ring
 
-/-- **Theorem D(i), in the model.** Given a deep lower crossing `S ≤ -V`, the model value of
+/-- **Theorem B(4), in the model.** Given a deep lower crossing `S ≤ -V`, the model value of
 `log |L(1, χ̄)|²` converges in probability to `log(π²/15)` as `V → ∞`; that is `h⁻/p → 1/30`. -/
 theorem deep_crossing_pins_class_number {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun V => (P {ω | V ≤ Y fArg ω ∧ ε < |logL2 ω - log (π ^ 2 / 15)|}).toReal /

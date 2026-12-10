@@ -5,7 +5,7 @@ public import LockedPhase.Prob.Final
 @[expose] public section
 
 /-!
-# Proposition B′: the crossings are one-sided
+# Theorem B(6): the crossings are one-sided
 
 Complex conjugation of every coordinate preserves `P` and reverses the argument series, so the law of
 `Y fArg` is symmetric. The centre `-arctan(1/2)` of `Θ` then makes the two crossings of level `L`
@@ -56,7 +56,7 @@ lemma measure_neg_Y_fArg (W : ℝ) : P {ω | W ≤ -Y fArg ω} = P {ω | W ≤ Y
   filter_upwards [ae_Y_fArg_conjAll] with ω hω
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, hω]
 
-/-- **Proposition B′, in the model.** For every `k`,
+/-- **Theorem B(6), in the model.** For every `k`,
 `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as `L → ∞`: an upper crossing is rarer than any power of a lower one. -/
 theorem crossing_one_sided (k : ℕ) :
     Tendsto (fun L => (P {ω | L ≤ thetaM ω}).toReal / (P {ω | thetaM ω ≤ -L}).toReal ^ k)

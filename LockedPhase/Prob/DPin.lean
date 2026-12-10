@@ -5,7 +5,7 @@ public import LockedPhase.Prob.SignSum
 @[expose] public section
 
 /-!
-# Theorem D(i): deep argument crossings pin the class number
+# Theorem B(4): deep argument crossings pin the class number
 
 In the model, `log |L|² = log(4/5) + ∑_n mM n + Y fM` (the factor at `2` is `|1 + i/2|^{-2} = 4/5`).
 Given `S ≤ -V` (that is `V ≤ Y fArg`), `log |L|²` tends in probability to its value when every
@@ -147,7 +147,7 @@ lemma tsum_wcut_le (N₀ : ℕ) :
       _ = 16 * xP n ^ 2 := by ring
   · simp
 
-/-- **Theorem D(i), modulus part, in the model.** Given `S ≤ -V`, `log |L|²` converges in
+/-- **Theorem B(4), modulus part, in the model.** Given `S ≤ -V`, `log |L|²` converges in
 probability to `log(4/5) + ∑_q ℓ_q(i)` as `V → ∞`. -/
 theorem deep_pin_logL2 {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun V => (P {ω | V ≤ Y fArg ω ∧ ε < |logL2 ω - logL2i|}).toReal /

@@ -28,7 +28,7 @@ Not tested by the script: `one_add_I_mul_eq` and `R_two_neg_I` (tested only thro
 
 - `pinned_value`: the truncated product `(4/5) ∏ (1 + q⁻²)⁻¹ = 0.6579767` against `π²/15 = 0.6579736`.
 - `deep_crossing_class_number`, `arg_pin_tendsto`: `P(S ≤ -V)`, `E[h⁻/p | S ≤ -V]` and `P(z_3 = i | S ≤ -V)` at `V = 0.5, 0.8, 1.0`. The conditional mean falls from the unconditional `7/136 = 0.0515` to `0.0398`, `0.0357` and `0.0345`, toward `1/30`.
-- `large_L_phase`: given a large `log |L|²` at three levels, `E[|Θ + arctan(1/2)|]` falls from `0.252` (unconditional) to `0.200`, `0.162` and `0.124`.
+- `large_L_phase`: given a large centred `log |L|²` (the sum of the means subtracted) at the three levels `T = 0.5, 1.0, 1.5`, `E[|Θ + arctan(1/2)|]` falls from `0.252` (unconditional) to `0.200`, `0.162` and `0.124`.
 
 These are illustrations of limit statements at finite levels, not tests of them.
 

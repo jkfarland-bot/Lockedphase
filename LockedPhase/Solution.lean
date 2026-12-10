@@ -226,13 +226,13 @@ theorem model_converges :
 theorem arg_tail_pos (V : ℝ) : 0 < (P {ω | V ≤ Y fArg ω}).toReal := by
   exact growth_fArg.measure_pos V
 
-/-- **Corollary T′ for the argument.** `P(S ≤ -V - δ) / P(S ≤ -V) → 0` as `V → ∞`. -/
+/-- **Theorem B(2), Theorem 7.4.** `P(S ≤ -V - δ) / P(S ≤ -V) → 0` as `V → ∞`. -/
 theorem arg_tail_ratio_tendsto {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun V => (P {ω | V + δ ≤ Y fArg ω}).toReal / (P {ω | V ≤ Y fArg ω}).toReal) atTop
       (𝓝 0) := by
   exact arg_tail_ratio hδ
 
-/-- **Pinning.** Given `S ≤ -V`, `z_q = i` at the odd prime `q = oddP n₀` with conditional
+/-- **Proposition 8.1.** Given `S ≤ -V`, `z_q = i` at the odd prime `q = oddP n₀` with conditional
 probability tending to `1`. -/
 theorem arg_pin_tendsto (n₀ : ℕ) :
     Tendsto (fun V => (P {ω | V ≤ Y fArg ω ∧ ω n₀ ≠ 1}).toReal / (P {ω | V ≤ Y fArg ω}).toReal)
@@ -243,7 +243,7 @@ theorem arg_pin_tendsto (n₀ : ℕ) :
 theorem pinned_value : logL2i = log (π ^ 2 / 15) := by
   exact logL2i_eq
 
-/-- **Theorem D(i).** Given `Θ ≤ -arctan(1/2) - V`, the model `log |L(1, χ̄)|²` converges in
+/-- **Theorem B(4).** Given `Θ ≤ -arctan(1/2) - V`, the model `log |L(1, χ̄)|²` converges in
 probability to `log(π²/15)` as `V → ∞`; that is, `h⁻/p → 1/30`. -/
 theorem deep_crossing_class_number {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun V =>
@@ -251,14 +251,14 @@ theorem deep_crossing_class_number {ε : ℝ} (hε : 0 < ε) :
       (P {ω | thetaM ω ≤ -arctan (1 / 2) - V}).toReal) atTop (𝓝 0) := by
   exact deep_crossing_pins_class_number' hε
 
-/-- **Theorem D(ii), large values.** Given `log |L(1, χ̄)|² ≥ T`, the model argument converges in
+/-- **Theorem B(5), large values.** Given `log |L(1, χ̄)|² ≥ T`, the model argument converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/
 theorem large_L_phase {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun T => (P {ω | T ≤ logL2 ω ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
       (P {ω | T ≤ logL2 ω}).toReal) atTop (𝓝 0) := by
   exact large_L_pins_phase hε
 
-/-- **Theorem D(ii), small values.** Given `log |L(1, χ̄)|² ≤ -T`, the model argument converges in
+/-- **Theorem B(5), small values.** Given `log |L(1, χ̄)|² ≤ -T`, the model argument converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/
 theorem small_L_phase {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun T => (P {ω | logL2 ω ≤ -T ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
@@ -271,12 +271,24 @@ theorem arg_tail_ratio_pow_tendsto {δ : ℝ} (hδ : 0 < δ) (k : ℕ) :
       atTop (𝓝 0) := by
   exact growth_fArg.tendsto_ratio_pow hδ k
 
-/-- **Proposition B′.** For every `k`, `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as `L → ∞`: an upper crossing
+/-- **Theorem B(6).** For every `k`, `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as `L → ∞`: an upper crossing
 is rarer than any power of a lower one. -/
 theorem one_sided_crossing (k : ℕ) :
     Tendsto (fun L => (P {ω | L ≤ thetaM ω}).toReal / (P {ω | thetaM ω ≤ -L}).toReal ^ k)
       atTop (𝓝 0) := by
   exact crossing_one_sided k
+
+/-- The means of the model `log |L|²` coordinates are summable, so `logL2` is the model value. -/
+theorem means_summable : Summable mM := by
+  exact summable_mM
+
+/-- The large tail of the model `log |L(1, χ̄)|²` has positive probability. -/
+theorem large_L_tail_pos (T : ℝ) : 0 < (P {ω | T ≤ logL2 ω}).toReal := by
+  exact large_L_tail_pos' T
+
+/-- The small tail of the model `log |L(1, χ̄)|²` has positive probability. -/
+theorem small_L_tail_pos (T : ℝ) : 0 < (P {ω | logL2 ω ≤ -T}).toReal := by
+  exact small_L_tail_pos' T
 
 end Model
 

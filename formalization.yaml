@@ -94,17 +94,18 @@ fidelity:
     -> Fin 4 with Measure.infinitePi of the uniform measure; coordinate n is the n-th odd prime oddP n = Nat.nth
     Nat.Prime (n + 1), and z = i^k. Y f is limUnder of the partial sums (0 where they diverge). fArg is -s_q, so
     Theta = thetaM = -arctan(1/2) - Y fArg; logL2 = log(4/5) + sum of the means mM + Y fM with fM the centred ell.
-    Conditional probabilities are ratios of toReal measures. Numerals in these definitions are written as casts
-    of natural numbers, so that the restated definitions in the Challenge file elaborate to the same terms. The
-    field status.axioms lists axioms beyond Lean's standard propext, Quot.sound and Classical.choice, which the
-    proofs use; there are none.
+    Conditional probabilities are ratios of toReal measures; the conditioning events have positive probability by
+    arg_tail_pos (B(3), B(4), B(6)) and by large_L_tail_pos, small_L_tail_pos (B(5)), so the ratios are not vacuous.
+    Numerals in these definitions are written as casts of natural numbers, so that the restated definitions in the
+    Challenge file elaborate to the same terms. The field status.axioms lists axioms beyond Lean's standard propext,
+    Quot.sound and Classical.choice, which the proofs use; there are none.
 review:
   status: agent-reviewed
   reviewers:
   - Joseph S. Farland
   - Claude Sonnet (Anthropic), independent instance, 2026-12-08
   notes: 'The definitions in LockedPhase/Challenge.lean are copied verbatim from the development. Comparator checks
-    the 45 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
+    the 48 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/lockedphase_check.py checks the statements
     on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 the 28 statements
@@ -117,8 +118,11 @@ review:
     the review found stated in the paper without a Lean counterpart; they were checked against the paper by the
     author''s assistant, not by an independent reviewer. The eight statements of version 1.1 (model_converges, arg_tail_pos,
     arg_tail_ratio_tendsto, arg_pin_tendsto, pinned_value, deep_crossing_class_number, large_L_phase, small_L_phase)
-    and the two added with Proposition B'' (arg_tail_ratio_pow_tendsto, one_sided_crossing) [REVIEW TO BE RECORDED].
-    This is an AI review: no external human referee has reviewed the paper or the formalization.'
+    and the two added with Proposition B'' (arg_tail_ratio_pow_tendsto, one_sided_crossing) were reviewed on 10
+    December 2026 by a second separate instance of Claude Sonnet (Anthropic), with no part in writing the development,
+    against the companion paper; it found no error in them, and the three statements it asked for (means_summable,
+    large_L_tail_pos, small_L_tail_pos) were added. Its report is review/challenge_review_2026-12-10.md. This is
+    an AI review: no external human referee has reviewed the paper or the formalization.'
 alignment:
   namespace: LockedPhase
   statements:
@@ -266,6 +270,10 @@ alignment:
     lean: LockedPhase.model_converges
     module: LockedPhase.Challenge
     status: proved
+  - source: 'Theorem B(1); Proposition 7.1: the means of ell are summable'
+    lean: LockedPhase.means_summable
+    module: LockedPhase.Challenge
+    status: proved
   - source: 'Theorem B(2); Theorem 7.4: the lower tails of Theta are positive'
     lean: LockedPhase.arg_tail_pos
     module: LockedPhase.Challenge
@@ -282,15 +290,23 @@ alignment:
     lean: LockedPhase.pinned_value
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(4): deep crossings pin the class number'
+  - source: 'Theorem B(4); Proposition 8.1, Lemma 8.2: deep crossings pin the class number'
     lean: LockedPhase.deep_crossing_class_number
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(5): large moduli pin the argument'
+  - source: 'Theorem B(5); Theorem 7.4: the large tail of log|L|^2 is positive'
+    lean: LockedPhase.large_L_tail_pos
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Theorem B(5); Theorem 7.4: the small tail of log|L|^2 is positive'
+    lean: LockedPhase.small_L_tail_pos
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Theorem B(5); Proposition 8.1, Lemma 8.2: large moduli pin the argument'
     lean: LockedPhase.large_L_phase
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(5): small moduli pin the argument'
+  - source: 'Theorem B(5); Proposition 8.1, Lemma 8.2: small moduli pin the argument'
     lean: LockedPhase.small_L_phase
     module: LockedPhase.Challenge
     status: proved
@@ -298,7 +314,7 @@ alignment:
     lean: LockedPhase.arg_tail_ratio_pow_tendsto
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(6): Proposition B'', upper crossings are rarer than any power of lower ones'
+  - source: 'Theorem B(6): upper crossings are rarer than any power of lower ones'
     lean: LockedPhase.one_sided_crossing
     module: LockedPhase.Challenge
     status: proved

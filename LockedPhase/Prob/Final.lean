@@ -23,7 +23,7 @@ namespace LockedPhase
 /-- The model argument `Θ` of `L(1, χ̄)`. -/
 def thetaM (ω : ℕ → Fin 4) : ℝ := -arctan (1 / ((2 : ℕ) : ℝ)) - Y fArg ω
 
-/-- **Theorem D(i).** Given `Θ ≤ -arctan(1/2) - V`, `log |L(1, χ̄)|²` converges in probability to
+/-- **Theorem B(4).** Given `Θ ≤ -arctan(1/2) - V`, `log |L(1, χ̄)|²` converges in probability to
 `log(π²/15)` as `V → ∞`, that is `h⁻/p → 1/30`. -/
 theorem deep_crossing_pins_class_number' {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun V =>
@@ -65,7 +65,7 @@ lemma thetaM_add (ω : ℕ → Fin 4) : |thetaM ω + arctan (1 / 2)| = |Y fArg �
   rw [thetaM, show -arctan (1 / ((2 : ℕ) : ℝ)) - Y fArg ω + arctan (1 / 2) = -Y fArg ω by
     push_cast; ring, abs_neg]
 
-/-- **Theorem D(ii), large values.** Given `log |L(1, χ̄)|² ≥ T`, the argument `Θ` converges in
+/-- **Theorem B(5), large values.** Given `log |L(1, χ̄)|² ≥ T`, the argument `Θ` converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/
 theorem large_L_pins_phase {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun T => (P {ω | T ≤ logL2 ω ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
@@ -88,7 +88,7 @@ theorem large_L_pins_phase {ε : ℝ} (hε : 0 < ε) :
     constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨by linarith, h2⟩
   rw [e1, e2]
 
-/-- **Theorem D(ii), small values.** Given `log |L(1, χ̄)|² ≤ -T`, the argument `Θ` converges in
+/-- **Theorem B(5), small values.** Given `log |L(1, χ̄)|² ≤ -T`, the argument `Θ` converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/
 theorem small_L_pins_phase {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun T => (P {ω | logL2 ω ≤ -T ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
@@ -109,5 +109,23 @@ theorem small_L_pins_phase {ε : ℝ} (hε : 0 < ε) :
     simp only [eq_iff_iff, Set.mem_ofPred_eq, logL2_eq, hω, thetaM_add]
     constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨by linarith, h2⟩
   rw [e1, e2]
+
+/-- The large tail of `log |L|²` has positive probability. -/
+theorem large_L_tail_pos' (T : ℝ) : 0 < (P {ω | T ≤ logL2 ω}).toReal := by
+  have e1 : P {ω | T ≤ logL2 ω} = P {ω | (T + -cL) / 7 ≤ Y fMs ω} := by
+    apply measure_congr
+    filter_upwards [ae_Y_fMs] with ω hω
+    simp only [eq_iff_iff, Set.mem_ofPred_eq, logL2_eq, hω]
+    rw [div_le_div_iff_of_pos_right (by norm_num)]; constructor <;> intro h <;> linarith
+  rw [e1]; exact growth_fMs.measure_pos _
+
+/-- The small tail of `log |L|²` has positive probability. -/
+theorem small_L_tail_pos' (T : ℝ) : 0 < (P {ω | logL2 ω ≤ -T}).toReal := by
+  have e1 : P {ω | logL2 ω ≤ -T} = P {ω | (T + cL) / 7 ≤ Y fMn ω} := by
+    apply measure_congr
+    filter_upwards [ae_Y_fMn] with ω hω
+    simp only [eq_iff_iff, Set.mem_ofPred_eq, logL2_eq, hω]
+    constructor <;> intro h <;> linarith
+  rw [e1]; exact growth_fMn.measure_pos _
 
 end LockedPhase

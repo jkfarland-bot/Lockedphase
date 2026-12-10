@@ -5,7 +5,7 @@ public import LockedPhase.Prob.Force
 @[expose] public section
 
 /-!
-# Corollary T′: the tail ratio tends to zero
+# Theorem 7.4: the tail ratio tends to zero
 
 Under `Hyp f r`, if moreover `N + 1 ≤ C r N / log (r N)` (a Chebyshev-type count),
 `T N ≤ D / r N` and `A N → ∞`, then for every `δ > 0`,
@@ -260,7 +260,7 @@ lemma Growth.ratio_pow_le {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (g : Gro
         field_simp
         ring
 
-/-- **Corollary T′.** For every `δ > 0`, `P(Y ≥ V + δ) / P(Y ≥ V) → 0` as `V → ∞`. -/
+/-- **Theorem 7.4.** For every `δ > 0`, `P(Y ≥ V + δ) / P(Y ≥ V) → 0` as `V → ∞`. -/
 theorem Growth.tendsto_ratio {f : ℕ → Fin 4 → ℝ} {r : ℕ → ℝ} (g : Growth f r) {δ : ℝ}
     (hδ : 0 < δ) :
     Tendsto (fun V => (P {ω | V + δ ≤ Y f ω}).toReal / (P {ω | V ≤ Y f ω}).toReal) atTop

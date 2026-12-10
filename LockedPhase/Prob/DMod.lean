@@ -5,7 +5,7 @@ public import LockedPhase.Prob.Const
 @[expose] public section
 
 /-!
-# Theorem D(ii): extreme moduli pin the argument
+# Theorem B(5): extreme moduli pin the argument
 
 Given `log |L|² ≥ T` with `T → ∞`, the model value `z_q = 1` at every fixed odd prime has conditional
 probability tending to `1`, and the argument `Θ = -arctan(1/2) - Y fArg` tends to `-arctan(1/2)` in
@@ -203,7 +203,7 @@ theorem pins_argument_of (f : ℕ → Fin 4 → ℝ) (g : Growth f rP) (k₀ : F
     _ < a / 2 + a / 2 := add_lt_add_of_lt_of_le hW (hcheb'.trans hN.le)
     _ = a := by ring
 
-/-- **Theorem D(ii), upper modulus, in the model.** Given `Y fMs ≥ W` (an extreme large modulus),
+/-- **Theorem B(5), upper modulus, in the model.** Given `Y fMs ≥ W` (an extreme large modulus),
 `Y fArg = -(Θ + arctan(1/2))` tends to `0` in probability as `W → ∞`. -/
 theorem extreme_modulus_pins_argument {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun W => (P {ω | W ≤ Y fMs ω ∧ ε ≤ |Y fArg ω|}).toReal /
@@ -311,7 +311,7 @@ lemma Y_fMn_flipC (n : ℕ) (ω : ℕ → Fin 4) : Y fMn (flipAt flipC n ω) = Y
     · simp [flipAt, h]
   simp only [Y, this]
 
-/-- **Theorem D(ii), lower modulus, in the model.** Given `Y fMn ≥ W` (an extreme small modulus),
+/-- **Theorem B(5), lower modulus, in the model.** Given `Y fMn ≥ W` (an extreme small modulus),
 the argument step sum tends to `0` in probability as `W → ∞`. -/
 theorem small_modulus_pins_argument {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun W => (P {ω | W ≤ Y fMn ω ∧ ε ≤ |Y fArg ω|}).toReal /

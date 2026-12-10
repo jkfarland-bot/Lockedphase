@@ -10,7 +10,7 @@ public import LockedPhase.Prob.Primes
 Remove the coordinate `n₀` (`erase f n₀`). The rest `Y'` of the series does not depend on `ω n₀`, so it
 is independent of it, and `Y = Y' + f n₀ (ω n₀)` almost surely. If every other value of `f n₀` is
 at least `d > 0` below the largest one, then
-`P(Y ≥ V, ω n₀ ≠ k₀) / P(Y ≥ V) ≤ 4 P(Y' ≥ W + d) / P(Y' ≥ W) → 0` (Corollary T′ for `Y'`).
+`P(Y ≥ V, ω n₀ ≠ k₀) / P(Y ≥ V) ≤ 4 P(Y' ≥ W + d) / P(Y' ≥ W) → 0` (Theorem 7.4 for `Y'`).
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
