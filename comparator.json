@@ -36,7 +36,20 @@
     "LockedPhase.hasProd_one_add_inv_sq",
     "LockedPhase.hasProd_ratio_sq",
     "LockedPhase.summable_Lambda2",
-    "LockedPhase.summable_Lambda4"
+    "LockedPhase.summable_Lambda4",
+    "LockedPhase.model_converges",
+    "LockedPhase.arg_tail_pos",
+    "LockedPhase.arg_tail_ratio_tendsto",
+    "LockedPhase.arg_pin_tendsto",
+    "LockedPhase.pinned_value",
+    "LockedPhase.deep_crossing_class_number",
+    "LockedPhase.large_L_phase",
+    "LockedPhase.small_L_phase",
+    "LockedPhase.arg_tail_ratio_pow_tendsto",
+    "LockedPhase.one_sided_crossing",
+    "LockedPhase.means_summable",
+    "LockedPhase.large_L_tail_pos",
+    "LockedPhase.small_L_tail_pos"
   ],
   "definition_names": [],
   "permitted_axioms": [

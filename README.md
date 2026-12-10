@@ -1,6 +1,6 @@
 # LockedPhase
 
-Lean 4 / Mathlib formalization of the model constants of the argument law of a pinned quartic L-value: the finite, local and Euler-product part of the random model `Θ = -arctan(1/2) + Σ_{q odd} s_q`, where `z_q = χ(q)` is uniform on `μ₄` and each prime moves either the modulus or the phase of `L(1, χ̄)`. No L-function and no limit over the family of primes appears.
+Lean 4 / Mathlib formalization of the random Euler product model of the argument of a pinned quartic L-value, `Θ = -arctan(1/2) + Σ_{q odd} s_q`, where `z_q = χ(q)` is uniform on `μ₄` and each prime moves either the modulus or the phase of `L(1, χ̄)`. Version 1.0 proves the model constants (the finite, local and Euler-product part). Version 1.1 builds the infinite model as a probability space and proves its pinning theorems: a deep crossing of the argument pins `|L|²` to `π²/15` (that is `h⁻/p → 1/30`), an extreme modulus pins the argument to `-arctan(1/2)`, and crossings past `±L` are one-sided. No L-function and no limit over the family of primes appears.
 
 Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean* (Zenodo, 2026), doi:[10.5281/zenodo.24988558](https://doi.org/10.5281/zenodo.24988558).
 
@@ -61,12 +61,29 @@ lake exe cache get
 lake build
 bash scripts/verify-comparator.sh
 python3 numerics/lockedphase_check.py
+python3 numerics/pinning_check.py
 ```
 
-`LockedPhase/Challenge.lean` imports only Mathlib and states the 28 theorems with verbatim copies of the definitions of `LockedPhase/Defs.lean`; `LockedPhase/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 28 theorems listed in `comparator.json`, each statement together with the definitions it uses, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets, so a copied definition is compared only through the selected theorems whose statements use it. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
+`LockedPhase/Challenge.lean` imports only Mathlib and states the 48 theorems with verbatim copies of the definitions of `LockedPhase/Defs.lean` and of the model definitions of `LockedPhase/Prob/`; `LockedPhase/Solution.lean` proves each with the same name and type from the development. Lean's comparator (`scripts/verify-comparator.sh`, which needs bubblewrap) checks the 48 theorems listed in `comparator.json`, each statement together with the definitions it uses, against the development, and replays the proofs in the Lean, nanoda and con-ron kernels. `comparator.json` lists no definition targets, so a copied definition is compared only through the selected theorems whose statements use it. No `sorry`, no `native_decide`; the axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
-The script in `numerics/` checks the statements on examples; `numerics/README.md` says what each check tests, over what range, and whether it is exact or floating point. It is not part of the formal verification.
+The scripts in `numerics/` check the statements on examples (`pinning_check.py` illustrates Theorem B by tilted Monte Carlo in the model truncated at `q < 20000`); `numerics/README.md` says what each check tests, over what range, and whether it is exact or floating point. It is not part of the formal verification.
+
+## Version 1.1: the model as a probability space (`LockedPhase/Prob/`)
+
+The model space is `ℕ → Fin 4` with `P = Measure.infinitePi (fun _ => unif4)`; coordinate `n` is the `n`-th odd prime `oddP n` and `z = i^k`. `X f n ω = f n (ω n)`, `S f N` is the partial sum over `n ≤ N`, and `Y f` its limit (`0` where it diverges). `fArg` gives `-s_q` (`0, a_q, 0, -a_q`), so `thetaM = -arctan(1/2) - Y fArg` is the model argument `Θ`. `ell n k` is the contribution `-2 log |1 - z/q|` to `log |L|²`, `mM` its mean and `fM = ell - mM`, so `logL2 = log(4/5) + Σ mM + Y fM` is the model `log |L(1, χ̄)|²`; `logL2i` is its value when every `z_q = i`.
+
+- `model_converges`, `means_summable`: the series for the argument and for `log |L|²` converge almost surely (a martingale bounded in `L²`; Doob), and the means `mM` are summable, so `logL2` is the model value and not a junk `tsum`.
+- `arg_tail_pos`, `arg_tail_ratio_tendsto`: `P(Θ ≤ c - V) > 0`, and `P(Θ ≤ c - V - δ) / P(Θ ≤ c - V) → 0` as `V → ∞` for every `δ > 0`, `c = -arctan(1/2)` (Chernoff and a forcing lower bound, with Chebyshev's prime counting bound).
+- `arg_pin_tendsto`: given `Θ ≤ c - V`, `z_q = i` at each fixed odd prime with conditional probability tending to `1`.
+- `pinned_value`: `logL2i = log(π²/15)`.
+- `deep_crossing_class_number`: given `Θ ≤ c - V`, `log |L|²` converges in probability to `log(π²/15)` as `V → ∞`; that is `h⁻/p → 1/30`.
+- `large_L_tail_pos`, `small_L_tail_pos`: `P(log |L|² ≥ T) > 0` and `P(log |L|² ≤ -T) > 0` for every `T`, so the conditional statements below are not vacuous.
+- `large_L_phase`, `small_L_phase`: given `log |L|² ≥ T`, or `≤ -T`, `Θ` converges in probability to `c` as `T → ∞`.
+- `arg_tail_ratio_pow_tendsto`: `P(Θ ≤ c - V - δ) / P(Θ ≤ c - V)^k → 0` for every `k` (the tail is faster than any power).
+- `one_sided_crossing` (Theorem B(6)): `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as `L → ∞` for every `k`. Complex conjugation of every coordinate preserves `P` and reverses the argument series, so its law is symmetric about the centre `c < 0`, and the shift makes upper crossings negligible.
+
+The proofs use the symmetries `z = 1 ↔ -1` (which the argument does not see) and `z = i ↔ -i` (which the modulus does not see) to compute the second moments of the remaining series on the conditioning events. Numerals inside the new definitions are written as casts of natural numbers, so that the copies in the Challenge file elaborate to the same terms.
 
 ## AI assistance
 
-The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 28 Challenge statements of the reviewed version with the companion paper on 8 December 2026; the seven statements added in response (`one_add_I_mul_eq`, `R_two_neg_I`, `hasProd_Pi`, `hasProd_one_add_inv_sq`, `hasProd_ratio_sq`, `summable_Lambda2`, `summable_Lambda4`) were not re-reviewed; its report is `review/challenge_review_2026-12-08.md`. No external human reviewer has checked the formalization.
+The Lean code and the numerical script were drafted and repaired by Claude (Anthropic), an AI model, and compiled with lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland, chose the scope and the statements, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 28 Challenge statements of the reviewed version with the companion paper on 8 December 2026; the seven statements added in response (`one_add_I_mul_eq`, `R_two_neg_I`, `hasProd_Pi`, `hasProd_one_add_inv_sq`, `hasProd_ratio_sq`, `summable_Lambda2`, `summable_Lambda4`) were not re-reviewed; its report is `review/challenge_review_2026-12-08.md`. A second separate instance of Claude Sonnet, also with no part in writing the development, reviewed the ten statements first proposed for version 1.1 and the definitions they use on 10 December 2026; it found no error in them, and the three statements it asked for (`means_summable`, `large_L_tail_pos`, `small_L_tail_pos`) were added, bringing the count to 48. Its report is `review/challenge_review_2026-12-10.md`. No external human reviewer has checked the formalization.
