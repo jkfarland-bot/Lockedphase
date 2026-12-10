@@ -1,6 +1,6 @@
 module
 
-public import LockedPhase.Prob.Final
+public import LockedPhase.Prob.Cross
 
 /-!
 # The random Euler product model as a probability space

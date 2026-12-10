@@ -265,6 +265,19 @@ theorem small_L_phase {ε : ℝ} (hε : 0 < ε) :
       (P {ω | logL2 ω ≤ -T}).toReal) atTop (𝓝 0) := by
   exact small_L_pins_phase hε
 
+/-- The tail of the model argument is faster than any power: `P(S ≤ -V - δ) / P(S ≤ -V)^k → 0`. -/
+theorem arg_tail_ratio_pow_tendsto {δ : ℝ} (hδ : 0 < δ) (k : ℕ) :
+    Tendsto (fun V => (P {ω | V + δ ≤ Y fArg ω}).toReal / (P {ω | V ≤ Y fArg ω}).toReal ^ k)
+      atTop (𝓝 0) := by
+  exact growth_fArg.tendsto_ratio_pow hδ k
+
+/-- **Proposition B′.** For every `k`, `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as `L → ∞`: an upper crossing
+is rarer than any power of a lower one. -/
+theorem one_sided_crossing (k : ℕ) :
+    Tendsto (fun L => (P {ω | L ≤ thetaM ω}).toReal / (P {ω | thetaM ω ≤ -L}).toReal ^ k)
+      atTop (𝓝 0) := by
+  exact crossing_one_sided k
+
 end Model
 
 end LockedPhase

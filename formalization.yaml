@@ -17,8 +17,9 @@ project:
     theorems: the model series for the argument and for log |L|^2 converge almost surely; P(Theta <= c - V) > 0
     and P(Theta <= c - V - delta)/P(Theta <= c - V) -> 0, c = -arctan(1/2); given Theta <= c - V, chi(q) = i at
     every fixed odd prime with conditional probability tending to 1, and log |L|^2 converges in probability to log(pi^2/15),
-    that is h^-/p -> 1/30; and given log |L|^2 >= T or <= -T, Theta converges in probability to c. The proofs use
-    Doob''s martingale convergence, Chernoff and Chebyshev bounds, Chebyshev''s prime counting bound, and the symmetries
+    that is h^-/p -> 1/30; and given log |L|^2 >= T or <= -T, Theta converges in probability to c; and P(Theta >=
+    L)/P(Theta <= -L)^k -> 0 for every k (Proposition B''), the crossings being one-sided. The proofs use Doob''s
+    martingale convergence, Chernoff and Chebyshev bounds, Chebyshev''s prime counting bound, and the symmetries
     z = 1 <-> -1 and z = i <-> -i of the model.'
   authors:
   - Joseph S. Farland
@@ -103,7 +104,7 @@ review:
   - Joseph S. Farland
   - Claude Sonnet (Anthropic), independent instance, 2026-12-08
   notes: 'The definitions in LockedPhase/Challenge.lean are copied verbatim from the development. Comparator checks
-    the 43 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
+    the 45 theorems listed in comparator.json: the statement of each, together with the definitions it uses, must
     agree with the development. A copied definition is thus compared only through the selected theorems whose statements
     use it; comparator.json lists no definition targets. The script numerics/lockedphase_check.py checks the statements
     on examples (see numerics/README.md); it is not part of the formal verification. On 8 December 2026 the 28 statements
@@ -116,7 +117,8 @@ review:
     the review found stated in the paper without a Lean counterpart; they were checked against the paper by the
     author''s assistant, not by an independent reviewer. The eight statements of version 1.1 (model_converges, arg_tail_pos,
     arg_tail_ratio_tendsto, arg_pin_tendsto, pinned_value, deep_crossing_class_number, large_L_phase, small_L_phase)
-    [REVIEW TO BE RECORDED]. This is an AI review: no external human referee has reviewed the paper or the formalization.'
+    and the two added with Proposition B'' (arg_tail_ratio_pow_tendsto, one_sided_crossing) [REVIEW TO BE RECORDED].
+    This is an AI review: no external human referee has reviewed the paper or the formalization.'
 alignment:
   namespace: LockedPhase
   statements:
@@ -290,5 +292,13 @@ alignment:
     status: proved
   - source: 'Theorem B(5): small moduli pin the argument'
     lean: LockedPhase.small_L_phase
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Theorem B(2); Theorem 7.4: the tail ratio against every power'
+    lean: LockedPhase.arg_tail_ratio_pow_tendsto
+    module: LockedPhase.Challenge
+    status: proved
+  - source: 'Theorem B(6): Proposition B'', upper crossings are rarer than any power of lower ones'
+    lean: LockedPhase.one_sided_crossing
     module: LockedPhase.Challenge
     status: proved
