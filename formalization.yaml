@@ -38,7 +38,7 @@ sources:
   authors:
   - Joseph S. Farland
   type: article
-  location: 'Companion paper, Zenodo (2026), doi:10.5281/zenodo.24988558 (all versions; v1.0 is doi:10.5281/zenodo.24988559).
+  location: 'Companion paper, Zenodo (2026), doi:10.5281/zenodo.24988558 (all versions; v1.1 is doi:10.5281/zenodo.25060575).
     Title: The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean.'
   relationship: formalizes
   note: Section 'The formalization' of the paper lists the Lean name of every formalized statement; the alignment
