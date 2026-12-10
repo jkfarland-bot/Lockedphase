@@ -2,7 +2,7 @@
 
 Lean 4 / Mathlib formalization of the random Euler product model of the argument of a pinned quartic L-value, `Θ = -arctan(1/2) + Σ_{q odd} s_q`, where `z_q = χ(q)` is uniform on `μ₄` and each prime moves either the modulus or the phase of `L(1, χ̄)`. Version 1.0 proves the model constants (the finite, local and Euler-product part). Version 1.1 builds the infinite model as a probability space and proves its pinning theorems: a deep crossing of the argument pins `|L|²` to `π²/15` (that is `h⁻/p → 1/30`), an extreme modulus pins the argument to `-arctan(1/2)`, and crossings past `±L` are one-sided. No L-function and no limit over the family of primes appears.
 
-Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean* (Zenodo, 2026), doi:[10.5281/zenodo.24988558](https://doi.org/10.5281/zenodo.24988558).
+Companion paper: J. S. Farland, *The locked phase of a pinned quartic L-value: the constants of its argument law and the pinning theorems, formalized in Lean* (Zenodo, 2026), doi:[10.5281/zenodo.24988558](https://doi.org/10.5281/zenodo.24988558) (all versions); v1.1 is doi:[10.5281/zenodo.25060575](https://doi.org/10.5281/zenodo.25060575).
 
 Software archive: doi:[10.5281/zenodo.24987863](https://doi.org/10.5281/zenodo.24987863) (all versions); v1.1.0 is doi:[10.5281/zenodo.25060496](https://doi.org/10.5281/zenodo.25060496).
 

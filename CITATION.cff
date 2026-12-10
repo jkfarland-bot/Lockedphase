@@ -19,7 +19,7 @@ keywords:
   - formal verification
 references:
   - type: article
-    title: "The locked phase of a pinned quartic L-value: the constants of its argument law, formalized in Lean"
+    title: "The locked phase of a pinned quartic L-value: the constants of its argument law and the pinning theorems, formalized in Lean"
     authors:
       - family-names: Farland
         given-names: Joseph S.
