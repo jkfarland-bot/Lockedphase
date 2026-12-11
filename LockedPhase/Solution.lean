@@ -23,6 +23,9 @@ noncomputable section
 
 namespace LockedPhase
 
+/-- An algebraic identity under Lean's totalized inverse and division, for all `q` and `z`. For `q ≠ 0` and
+`z ≠ q` it says that `R q z` is the squared phase `w / conj w` of `w = (1 - z/q)⁻¹`; at the pole `z = q`
+both sides are `0` and there is no phase. -/
 theorem R_eq_div_conj (q : ℝ) (z : ℂ) :
     R q z = (1 - z / q)⁻¹ / (starRingEnd ℂ) ((1 - z / q)⁻¹) := by
   apply R_eq_div_conj'
@@ -222,17 +225,19 @@ theorem model_converges :
   exact ⟨ae_tendsto_S fArg growth_fArg.hyp.mean growth_fArg.hyp.summable_sq,
     ae_tendsto_S fM fM_mean summable_fM_sq⟩
 
-/-- Every lower tail of the model argument has positive probability. -/
+/-- Every lower tail of the unwrapped model phase has positive probability: `P(Θ ≤ c - V) > 0` for every
+real `V`, `c = -arctan(1/2)`, since `{V ≤ Y fArg} = {Θ ≤ c - V}`. -/
 theorem arg_tail_pos (V : ℝ) : 0 < (P {ω | V ≤ Y fArg ω}).toReal := by
   exact growth_fArg.measure_pos V
 
-/-- **Theorem B(2), Theorem 7.4.** `P(S ≤ -V - δ) / P(S ≤ -V) → 0` as `V → ∞`. -/
+/-- **Theorem B(2), Theorem 7.4.** For the unwrapped model phase `Θ = c - Y fArg`,
+`P(Θ ≤ c - V - δ) / P(Θ ≤ c - V) → 0` as `V → ∞`. -/
 theorem arg_tail_ratio_tendsto {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun V => (P {ω | V + δ ≤ Y fArg ω}).toReal / (P {ω | V ≤ Y fArg ω}).toReal) atTop
       (𝓝 0) := by
   exact arg_tail_ratio hδ
 
-/-- **Proposition 8.1.** Given `S ≤ -V`, `z_q = i` at the odd prime `q = oddP n₀` with conditional
+/-- **Proposition 8.1.** Given `Θ ≤ c - V` (unwrapped model phase), `z_q = i` at the odd prime `q = oddP n₀` with conditional
 probability tending to `1`. -/
 theorem arg_pin_tendsto (n₀ : ℕ) :
     Tendsto (fun V => (P {ω | V ≤ Y fArg ω ∧ ω n₀ ≠ 1}).toReal / (P {ω | V ≤ Y fArg ω}).toReal)
@@ -243,35 +248,40 @@ theorem arg_pin_tendsto (n₀ : ℕ) :
 theorem pinned_value : logL2i = log (π ^ 2 / 15) := by
   exact logL2i_eq
 
-/-- **Theorem B(4).** Given `Θ ≤ -arctan(1/2) - V`, the model `log |L(1, χ̄)|²` converges in
-probability to `log(π²/15)` as `V → ∞`; that is, `h⁻/p → 1/30`. -/
+/-- **Theorem B(4).** On the product probability space, given `Θ ≤ -arctan(1/2) - V` for the unwrapped model
+phase `Θ`, the model log modulus `logL2` converges in conditional probability to `log(π²/15)` as `V → ∞`.
+Under the class-number normalization `h⁻/p = |L(1, χ)|²/(2π²)`, this value corresponds to the model
+prediction `h⁻/p = 1/30`. The class-number formula and the passage from the model to the primes `p` are not
+formalized and not claimed. -/
 theorem deep_crossing_class_number {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun V =>
       (P {ω | thetaM ω ≤ -arctan (1 / 2) - V ∧ ε < |logL2 ω - log (π ^ 2 / 15)|}).toReal /
       (P {ω | thetaM ω ≤ -arctan (1 / 2) - V}).toReal) atTop (𝓝 0) := by
   exact deep_crossing_pins_class_number' hε
 
-/-- **Theorem B(5), large values.** Given `log |L(1, χ̄)|² ≥ T`, the model argument converges in
+/-- **Theorem B(5), large values.** Given `logL2 ≥ T`, the unwrapped model phase `Θ` converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/
 theorem large_L_phase {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun T => (P {ω | T ≤ logL2 ω ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
       (P {ω | T ≤ logL2 ω}).toReal) atTop (𝓝 0) := by
   exact large_L_pins_phase hε
 
-/-- **Theorem B(5), small values.** Given `log |L(1, χ̄)|² ≤ -T`, the model argument converges in
+/-- **Theorem B(5), small values.** Given `logL2 ≤ -T`, the unwrapped model phase `Θ` converges in
 probability to `-arctan(1/2)` as `T → ∞`. -/
 theorem small_L_phase {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun T => (P {ω | logL2 ω ≤ -T ∧ ε ≤ |thetaM ω + arctan (1 / 2)|}).toReal /
       (P {ω | logL2 ω ≤ -T}).toReal) atTop (𝓝 0) := by
   exact small_L_pins_phase hε
 
-/-- The tail of the model argument is faster than any power: `P(S ≤ -V - δ) / P(S ≤ -V)^k → 0`. -/
+/-- The lower tail of the unwrapped model phase is faster than any power:
+`P(Θ ≤ c - V - δ) / P(Θ ≤ c - V)^k → 0`. -/
 theorem arg_tail_ratio_pow_tendsto {δ : ℝ} (hδ : 0 < δ) (k : ℕ) :
     Tendsto (fun V => (P {ω | V + δ ≤ Y fArg ω}).toReal / (P {ω | V ≤ Y fArg ω}).toReal ^ k)
       atTop (𝓝 0) := by
   exact growth_fArg.tendsto_ratio_pow hδ k
 
-/-- **Theorem B(6).** For every `k`, `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as `L → ∞`: an upper crossing
+/-- **Theorem B(6).** For the unwrapped model phase `Θ` and every `k`, `P(Θ ≥ L) / P(Θ ≤ -L)^k → 0` as
+`L → ∞`: an upper crossing
 is rarer than any power of a lower one. -/
 theorem one_sided_crossing (k : ℕ) :
     Tendsto (fun L => (P {ω | L ≤ thetaM ω}).toReal / (P {ω | thetaM ω ≤ -L}).toReal ^ k)

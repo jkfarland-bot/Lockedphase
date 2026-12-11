@@ -5,22 +5,27 @@ project:
   description: 'For a prime p = 5 mod 8 and the quartic character chi with chi(2) = i, the argument of L(1, conj
     chi) is a sum over primes of the arguments of the Euler factors. In the random Euler product model, where chi(q)
     at odd q is replaced by independent uniform fourth roots of unity, the development proves the constants of the
-    resulting argument law: the mean over mu_4 of R_q^m, R_q(z) = (1 - conj z/q)/(1 - z/q), is cos^2(m arctan(1/q));
-    the factor at 2 is (3 - 4i)/5 = exp(-2i arctan(1/2)) and the centre is arctan(3/4) = pi/2 - 2 arctan(1/2); Pi_1
-    = prod over odd primes of cos^2(arctan(1/q)) = pi^2/12 and Pi_2 = 4/9; Pi_m > 0 for every m, because (q + i)/(q
-    - i) is not a root of unity for an integer q >= 2; the model mean over finite sets of odd primes tends to Pi_m;
-    the locking constant (pi^2/12)(4 + 3i)/5 and the pinning constant (4/5) pi^2/12 = pi^2/15. It also proves the
-    axis lemma for the Euler factor at z in mu_4, the rotation principle for the model sum, E e^{t Re z/q} = cosh^2(t/(2q))
-    and Lambda_4(t) = 2 Lambda_2(t/2), and that the model phase -arctan(1/2) - sum arctan(1/q) passes -pi/2 with
-    the thirteen smallest odd primes and with no set of at most twelve odd primes. Version 1.1 builds the infinite
-    model as a probability space (the product of uniform measures on Fin 4 over the odd primes) and proves its pinning
-    theorems: the model series for the argument and for log |L|^2 converge almost surely; P(Theta <= c - V) > 0
-    and P(Theta <= c - V - delta)/P(Theta <= c - V) -> 0, c = -arctan(1/2); given Theta <= c - V, chi(q) = i at
-    every fixed odd prime with conditional probability tending to 1, and log |L|^2 converges in probability to log(pi^2/15),
-    that is h^-/p -> 1/30; and given log |L|^2 >= T or <= -T, Theta converges in probability to c; and P(Theta >=
-    L)/P(Theta <= -L)^k -> 0 for every k (Proposition B''), the crossings being one-sided. The proofs use Doob''s
+    resulting argument law: the mean over mu_4 of R_q^m, R_q(z) = (1 - conj z/q)/(1 - z/q) (for q != 0 and z !=
+    q the squared phase of the Euler factor (1 - z/q)^{-1}), is cos^2(m arctan(1/q)); the factor at 2 is (3 - 4i)/5
+    = exp(-2i arctan(1/2)) and the centre is arctan(3/4) = pi/2 - 2 arctan(1/2); Pi_1 = prod over odd primes of
+    cos^2(arctan(1/q)) = pi^2/12 and Pi_2 = 4/9; Pi_m > 0 for every m, because (q + i)/(q - i) is not a root of
+    unity for an integer q >= 2; the model mean over finite sets of odd primes tends to Pi_m; the locking constant
+    (pi^2/12)(4 + 3i)/5 and the pinning constant (4/5) pi^2/12 = pi^2/15. It also proves the axis lemma for the
+    Euler factor at z in mu_4, the rotation principle for the model sum, E e^{t Re z/q} = cosh^2(t/(2q)) and Lambda_4(t)
+    = 2 Lambda_2(t/2), and that the model phase -arctan(1/2) - sum arctan(1/q) passes -pi/2 with the thirteen smallest
+    odd primes and with no set of at most twelve odd primes. Version 1.1 builds the infinite model as a probability
+    space (the product of uniform measures on Fin 4 over the odd primes) and proves its pinning theorems for the
+    unwrapped model phase Theta = -arctan(1/2) + sum_q s_q, the real sum of the angles of the local Euler factors,
+    not reduced modulo 2 pi (so not a principal argument; its tails are unbounded in both directions): the model
+    series for the argument and for log |L|^2 converge almost surely; P(Theta <= c - V) > 0 and P(Theta <= c - V
+    - delta)/P(Theta <= c - V) -> 0, c = -arctan(1/2); given Theta <= c - V, chi(q) = i at every fixed odd prime
+    with conditional probability tending to 1, and the model log modulus converges in conditional probability to
+    log(pi^2/15), which under the class-number normalization h^-/p = |L(1, chi)|^2/(2 pi^2) corresponds to the model
+    prediction h^-/p = 1/30; and given log |L|^2 >= T or <= -T, Theta converges in probability to c; and P(Theta
+    >= L)/P(Theta <= -L)^k -> 0 for every k (Proposition B''), the crossings being one-sided. The proofs use Doob''s
     martingale convergence, Chernoff and Chebyshev bounds, Chebyshev''s prime counting bound, and the symmetries
-    z = 1 <-> -1 and z = i <-> -i of the model.'
+    z = 1 <-> -1 and z = i <-> -i of the model. The class-number formula and the passage from the model to the primes
+    p are outside the formalized scope.'
   authors:
   - Joseph S. Farland
   license: Apache-2.0
@@ -85,22 +90,24 @@ automation:
   notes: The author chose the scope and the statements; the companion paper was drafted with the same assistance.
 fidelity:
   divergences: mu_4 is indexed by Fin 4 through k -> i^k, and model means are finite averages over the functions
-    from a finite index type to Fin 4; there is no probability library. R q z is (1 - conj z/q)/(1 - z/q), the squared
-    phase of the Euler factor (1 - z/q)^{-1}, evaluated in the paper at z = conj chi(q). The odd primes are the
-    subtype of Nat.Primes outside {2}. Pi m is a tprod; hasProd_Pi_one, hasProd_Pi_two and the multipliability of
-    hasProd_Pi show that the products converge (Pi_pos alone would also hold for the junk value 1 of a non-multipliable
-    tprod). axis_real_one, axis_real_neg_one, axis_imag and mgf_local are stated for every real q; they are Euler
-    factors and local moment generating functions for q > 1, and at q = 0 both sides reduce to 1 through 1/0 = 0.
-    Lambda4 and Lambda2 are tsums over the odd primes, and Lambda4_eq is an identity of tsums, termwise. The thirteen-step
-    statements are about sets of odd primes as a Finset of natural numbers. In version 1.1 the model space is N
-    -> Fin 4 with Measure.infinitePi of the uniform measure; coordinate n is the n-th odd prime oddP n = Nat.nth
-    Nat.Prime (n + 1), and z = i^k. Y f is limUnder of the partial sums (0 where they diverge). fArg is -s_q, so
-    Theta = thetaM = -arctan(1/2) - Y fArg; logL2 = log(4/5) + sum of the means mM + Y fM with fM the centred ell.
-    Conditional probabilities are ratios of toReal measures; the conditioning events have positive probability by
-    arg_tail_pos (B(3), B(4), B(6)) and by large_L_tail_pos, small_L_tail_pos (B(5)), so the ratios are not vacuous.
-    Numerals in these definitions are written as casts of natural numbers, so that the restated definitions in the
-    Challenge file elaborate to the same terms. The field status.axioms lists axioms beyond Lean's standard propext,
-    Quot.sound and Classical.choice, which the proofs use; there are none.
+    from a finite index type to Fin 4; there is no probability library. R q z is (1 - conj z/q)/(1 - z/q); for q
+    != 0 and z != q it is the squared phase of the Euler factor (1 - z/q)^{-1}. R_eq_div_conj is an algebraic identity
+    for all q and z under Lean's totalized inverse and division; at the pole z = q both sides are 0 and there is
+    no phase. R is evaluated in the paper at z = conj chi(q). The odd primes are the subtype of Nat.Primes outside
+    {2}. Pi m is a tprod; hasProd_Pi_one, hasProd_Pi_two and the multipliability of hasProd_Pi show that the products
+    converge (Pi_pos alone would also hold for the junk value 1 of a non-multipliable tprod). axis_real_one, axis_real_neg_one,
+    axis_imag and mgf_local are stated for every real q; they are Euler factors and local moment generating functions
+    for q > 1, and at q = 0 both sides reduce to 1 through 1/0 = 0. Lambda4 and Lambda2 are tsums over the odd primes,
+    and Lambda4_eq is an identity of tsums, termwise. The thirteen-step statements are about sets of odd primes
+    as a Finset of natural numbers. In version 1.1 the model space is N -> Fin 4 with Measure.infinitePi of the
+    uniform measure; coordinate n is the n-th odd prime oddP n = Nat.nth Nat.Prime (n + 1), and z = i^k. Y f is
+    limUnder of the partial sums (0 where they diverge). fArg is -s_q, so Theta = thetaM = -arctan(1/2) - Y fArg,
+    the unwrapped real phase (no reduction modulo 2 pi); logL2 = log(4/5) + sum of the means mM + Y fM with fM the
+    centred ell. Conditional probabilities are ratios of toReal measures; the conditioning events have positive
+    probability by arg_tail_pos (B(3), B(4), B(6)) and by large_L_tail_pos, small_L_tail_pos (B(5)), so the ratios
+    are not vacuous. Numerals in these definitions are written as casts of natural numbers, so that the restated
+    definitions in the Challenge file elaborate to the same terms. The field status.axioms lists axioms beyond Lean's
+    standard propext, Quot.sound and Classical.choice, which the proofs use; there are none.
 review:
   status: agent-reviewed
   reviewers:
@@ -292,7 +299,7 @@ alignment:
     lean: LockedPhase.pinned_value
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(4); Proposition 8.1, Lemma 8.2: deep crossings pin the class number'
+  - source: 'Theorem B(4); Proposition 8.1, Lemma 8.2: deep crossings pin the model log modulus to log(pi^2/15)'
     lean: LockedPhase.deep_crossing_class_number
     module: LockedPhase.Challenge
     status: proved
@@ -304,11 +311,11 @@ alignment:
     lean: LockedPhase.small_L_tail_pos
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(5); Proposition 8.1, Lemma 8.2: large moduli pin the argument'
+  - source: 'Theorem B(5); Proposition 8.1, Lemma 8.2: large moduli pin the unwrapped phase'
     lean: LockedPhase.large_L_phase
     module: LockedPhase.Challenge
     status: proved
-  - source: 'Theorem B(5); Proposition 8.1, Lemma 8.2: small moduli pin the argument'
+  - source: 'Theorem B(5); Proposition 8.1, Lemma 8.2: small moduli pin the unwrapped phase'
     lean: LockedPhase.small_L_phase
     module: LockedPhase.Challenge
     status: proved

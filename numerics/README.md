@@ -27,7 +27,7 @@ Not tested by the script: `one_add_I_mul_eq` and `R_two_neg_I` (tested only thro
 `pinning_check.py` (Python 3 with numpy) illustrates Theorem B in the model. It takes the odd primes `q < 20000`, so the omitted variance `Σ_{q ≥ 20000} arctan(1/q)²` is below `10⁻⁴`. It samples the rare events by exponential tilting of each coordinate with importance weights, in five repetitions of 40,000 samples, and reports the mean and its standard error. Output: `pinning_check_out.txt`.
 
 - `pinned_value`: the truncated product `(4/5) ∏ (1 + q⁻²)⁻¹ = 0.6579767` against `π²/15 = 0.6579736`.
-- `deep_crossing_class_number`, `arg_pin_tendsto`: `P(S ≤ -V)`, `E[h⁻/p | S ≤ -V]` and `P(z_3 = i | S ≤ -V)` at `V = 0.5, 0.8, 1.0`. The conditional mean falls from the unconditional `7/136 = 0.0515` to `0.0398`, `0.0357` and `0.0345`, toward `1/30`.
+- `deep_crossing_class_number`, `arg_pin_tendsto`: `P(Θ - c ≤ -V)`, the conditional mean of the model quantity `|L|²/(2π²)` (the model counterpart of `h⁻/p` under the class-number normalization) and `P(z_3 = i | Θ - c ≤ -V)` at `V = 0.5, 0.8, 1.0`, for the unwrapped model phase `Θ`. The conditional mean falls from the unconditional `7/136 = 0.0515` to `0.0398`, `0.0357` and `0.0345`, toward the model prediction `1/30`.
 - `large_L_phase`: given a large centred `log |L|²` (the sum of the means subtracted) at the three levels `T = 0.5, 1.0, 1.5`, `E[|Θ + arctan(1/2)|]` falls from `0.252` (unconditional) to `0.200`, `0.162` and `0.124`.
 
 These are illustrations of limit statements at finite levels, not tests of them.
